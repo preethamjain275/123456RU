@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useState } from 'react'
@@ -112,7 +111,7 @@ export default function AdminDashboard() {
                         Counter 04 Active
                       </div>
                       <h3 className="text-sm font-black uppercase tracking-[0.2em] text-white/60">Now Serving</h3>
-                      <div className={`text-[140px] font-black leading-none py-8 drop-shadow-[0_10px_10px_rgba(0,0,0,0.2)] transition-all ${isCalling ? 'scale-90 opacity-50 blur-sm' : 'scale-100 opacity-100'}`}>#{nowServing}</div>
+                      <div className={`text-8xl font-black leading-none py-8 drop-shadow-[0_10px_10px_rgba(0,0,0,0.2)] transition-all ${isCalling ? 'scale-90 opacity-50 blur-sm' : 'scale-100 opacity-100'}`}>#{nowServing}</div>
                       
                       <div className="bg-white/10 backdrop-blur-md rounded-3xl p-6 flex items-center gap-4 border border-white/10">
                          <div className="w-14 h-14 rounded-2xl bg-white/20 flex items-center justify-center font-black text-xl">AS</div>
@@ -129,11 +128,16 @@ export default function AdminDashboard() {
                         size="lg" 
                         onClick={handleCallNext} 
                         disabled={isCalling}
-                        className="h-24 bg-white text-primary hover:bg-white/90 text-2xl font-black rounded-3xl shadow-2xl transition-all active:scale-95 disabled:opacity-50"
+                        className="h-24 bg-white text-primary hover:bg-white/90 text-xl font-black rounded-3xl shadow-2xl transition-all active:scale-95 disabled:opacity-50"
                       >
                         {isCalling ? <RefreshCw className="w-8 h-8 animate-spin" /> : <><Play className="w-7 h-7 mr-2 fill-primary" /> CALL NEXT</>}
                       </Button>
-                      <Button size="lg" variant="outline" onClick={handleNoShow} className="h-24 border-white/30 hover:bg-white/10 text-xl font-black rounded-3xl text-white active:scale-95 transition-all">
+                      <Button 
+                        size="lg" 
+                        variant="ghost" 
+                        onClick={handleNoShow} 
+                        className="h-24 border-2 border-white/30 hover:bg-white/10 text-lg font-black rounded-3xl text-white active:scale-95 transition-all"
+                      >
                         <SkipForward className="w-6 h-6 mr-2" /> NO SHOW
                       </Button>
                     </div>
