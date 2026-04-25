@@ -10,10 +10,13 @@ import { Footer } from '@/components/layout/Footer'
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet'
 import { useLanguage } from '@/components/providers/LanguageProvider'
 import { LanguageSwitcher } from '@/components/layout/LanguageSwitcher'
+import { PlaceHolderImages } from '@/lib/placeholder-images'
 
 export function LandingPage() {
   const [mounted, setMounted] = useState(false)
   const { t } = useLanguage()
+
+  const queueImage = PlaceHolderImages.find(img => img.id === 'people-queue')?.imageUrl || 'https://images.unsplash.com/photo-1541178735423-479332dfa93b?q=80&w=2070&auto=format&fit=crop'
 
   useEffect(() => {
     setMounted(true)
@@ -44,15 +47,15 @@ export function LandingPage() {
   return (
     <div className="min-h-screen flex flex-col bg-white selection:bg-google-yellow selection:text-slate-900">
       {/* Hero Section */}
-      <section className="relative min-h-[90vh] flex items-center justify-center pt-20 overflow-hidden">
+      <section className="relative min-h-[95vh] flex items-center justify-center pt-20 overflow-hidden">
         {/* Background Elements */}
         <div className="absolute inset-0 z-0">
           <div 
-            className="absolute inset-0 bg-cover bg-center opacity-5 scale-105 pointer-events-none"
-            style={{ backgroundImage: `url('https://images.unsplash.com/photo-1677442136019-21780ecad995?q=80&w=2070&auto=format&fit=crop')` }}
-            data-ai-hint="Artificial Intelligence"
+            className="absolute inset-0 bg-cover bg-center opacity-10 scale-105 pointer-events-none transition-opacity duration-1000"
+            style={{ backgroundImage: `url('${queueImage}')` }}
+            data-ai-hint="People Queue"
           />
-          <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-b from-white via-transparent to-white" />
+          <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-b from-white/95 via-white/40 to-white" />
           <div className="absolute top-[-10%] left-[-5%] w-[40%] h-[40%] bg-primary/10 blur-[120px] rounded-full" />
           <div className="absolute bottom-[-10%] right-[-5%] w-[40%] h-[40%] bg-accent/10 blur-[120px] rounded-full" />
         </div>
@@ -105,12 +108,12 @@ export function LandingPage() {
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4 justify-center pt-6">
-              <Button size="lg" className="bg-primary hover:bg-primary/90 text-white font-black px-8 h-14 text-sm rounded-2xl shadow-xl shadow-primary/20 transition-all hover:scale-105" asChild>
+              <Button size="lg" className="bg-primary hover:bg-primary/90 text-white font-black px-8 h-14 text-sm rounded-2xl shadow-xl shadow-primary/20 transition-all hover:scale-105 active:scale-95" asChild>
                 <Link href="/dashboard/citizen">
                   <Zap className="w-4 h-4 mr-2 fill-white" /> {t('getToken')}
                 </Link>
               </Button>
-              <Button size="lg" variant="outline" className="border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-black px-8 h-14 text-sm rounded-2xl shadow-sm transition-all hover:scale-105" asChild>
+              <Button size="lg" variant="outline" className="border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-black px-8 h-14 text-sm rounded-2xl shadow-sm transition-all hover:scale-105 active:scale-95" asChild>
                 <Link href="/dashboard/citizen#planner">
                   {t('howItWorks')}
                 </Link>
@@ -167,9 +170,9 @@ export function LandingPage() {
               </div>
             </div>
 
-            <Card className="relative h-[450px] border-none rounded-[3rem] overflow-hidden shadow-2xl">
+            <Card className="relative h-[450px] border-none rounded-[3rem] overflow-hidden shadow-2xl group">
                <div 
-                 className="absolute inset-0 bg-cover bg-center"
+                 className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110"
                  style={{ backgroundImage: `url('https://images.unsplash.com/photo-1573164713988-8665fc963095?q=80&w=2069&auto=format&fit=crop')` }}
                  data-ai-hint="Smart City"
                />
@@ -179,7 +182,7 @@ export function LandingPage() {
                    <div className="w-10 h-10 bg-accent rounded-xl flex items-center justify-center text-white">
                      <BrainCircuit className="w-5 h-5" />
                    </div>
-                   <h3 className="text-lg font-black">AI Live Prediction</h3>
+                   <h3 className="text-lg font-black text-slate-900">AI Live Prediction</h3>
                  </div>
                  <p className="text-xs text-slate-600 font-bold">"Wait time at MG Road Branch has increased. I suggest moving your slot to Indiranagar Branch (4km away) for instant service."</p>
                  <Button className="w-full mt-5 h-11 bg-primary text-white rounded-xl font-black shadow-lg shadow-primary/20 text-xs active:scale-95 transition-transform" asChild>
