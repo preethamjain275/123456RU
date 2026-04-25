@@ -29,18 +29,19 @@ export default function CitizenDashboard() {
   const [searchQuery, setSearchQuery] = useState('')
   const { t } = useLanguage()
 
-  const mapImage = PlaceHolderImages.find(img => img.id === 'bangalore-city')?.imageUrl || 'https://images.unsplash.com/photo-1596402184320-417d7178b2cd?q=80&w=2070&auto=format&fit=crop'
+  const mapImage = 'https://images.unsplash.com/photo-1596402184320-417d7178b2cd?q=80&w=2070&auto=format&fit=crop'
 
   const filteredCenters = useMemo(() => {
-    return NEARBY_CENTERS.filter(center => 
-      center.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      center.type.toLowerCase().includes(searchQuery.toLowerCase())
-    )
-  }, [searchQuery])
-
-  const handleSearch = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setSearchQuery(e.target.value)
-  }
+    const query = searchQuery.toLowerCase();
+    const results = NEARBY_CENTERS.filter(center => 
+      center.name.toLowerCase().includes(query) ||
+      center.type.toLowerCase().includes(query)
+    );
+    if (results.length === 1 && selectedCenter.id !== results[0].id) {
+       setSelectedCenter(results[0]);
+    }
+    return results;
+  }, [searchQuery, selectedCenter.id])
 
   const handleJoinQueue = () => {
     toast({
@@ -61,7 +62,7 @@ export default function CitizenDashboard() {
                <div className="w-1 h-5 bg-google-yellow rounded-full" />
                <div className="w-1 h-5 bg-accent rounded-full" />
             </div>
-            <h1 className="text-sm font-black tracking-tighter text-slate-900 ml-1">QueueSmart</h1>
+            <h1 className="text-xs font-black tracking-tighter text-slate-900 ml-1">QueueSmart</h1>
           </div>
           
           <div className="flex items-center gap-3">
@@ -84,64 +85,64 @@ export default function CitizenDashboard() {
       </header>
 
       <main className="flex-1 container mx-auto px-4 py-3 space-y-4 max-w-[1400px] overflow-auto">
-        {/* AI Banner - More Compact */}
-        <div className="bg-primary/5 border border-primary/10 rounded-xl p-2.5 flex flex-col md:flex-row items-center justify-between gap-3 shrink-0">
+        {/* AI Banner - High Impact but Small Text */}
+        <div className="bg-primary/5 border border-primary/10 rounded-xl p-3 flex flex-col md:flex-row items-center justify-between gap-3 shrink-0">
            <div className="flex items-center gap-2.5">
              <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center text-white shadow-sm">
                <BrainCircuit className="w-4 h-4" />
              </div>
              <div>
-               <h3 className="text-[10px] font-black text-slate-900">AI Load Balancer</h3>
-               <p className="text-[8px] text-slate-600 font-bold max-w-xl leading-tight">Victoria surge alert. Suggesting <b>Fort Clinic</b> (800m away) for 0 min wait.</p>
+               <h3 className="text-[10px] font-black text-slate-900">AI PROACTIVE ROUTING</h3>
+               <p className="text-[9px] text-slate-600 font-bold max-w-xl leading-tight">Victoria surge alert (+15m). Suggesting <b>Fort Clinic</b> for instant service.</p>
              </div>
            </div>
            <Button 
-            className="bg-primary text-white font-black rounded-lg h-7 px-3 text-[8px] hover:scale-105 transition-all shadow-md active:scale-95 whitespace-nowrap"
+            className="bg-primary text-white font-black rounded-lg h-8 px-4 text-[9px] hover:scale-105 transition-all shadow-md active:scale-95 whitespace-nowrap"
             onClick={() => toast({ title: "Redirected", description: "Rerouting to Fort Clinic." })}
           >
-             Route Me <ArrowRight className="w-2.5 h-2.5 ml-1.5" />
+             Route Me Instead <ArrowRight className="w-3 h-3 ml-2" />
            </Button>
         </div>
 
-        {/* Main Dashboard Section */}
+        {/* Dashboard Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
-          {/* Left Column: Map & Search */}
+          {/* Left: Map & Locations */}
           <div className="lg:col-span-8 space-y-3">
             <div className="flex flex-col sm:flex-row gap-3 items-start sm:items-center justify-between">
               <div>
-                <h2 className="text-sm font-black text-slate-900 tracking-tight flex items-center gap-2">
+                <h2 className="text-xs font-black text-slate-900 tracking-tight flex items-center gap-2">
                   <MapPin className="w-3.5 h-3.5 text-destructive" />
                   {t('nammaBengaluru')}
                 </h2>
-                <p className="text-slate-500 font-bold text-[8px]">Live status of nearby centers.</p>
+                <p className="text-slate-500 font-bold text-[8px]">Live tracking for {NEARBY_CENTERS.length} sectors.</p>
               </div>
               <div className="flex gap-2 w-full sm:w-auto">
-                <div className="relative flex-1 sm:w-40">
-                  <Search className="absolute left-2 top-1/2 -translate-y-1/2 w-3 h-3 text-slate-400" />
+                <div className="relative flex-1 sm:w-48">
+                  <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-slate-400" />
                   <Input 
-                    className="pl-7 h-7 rounded-lg bg-white border-slate-200 focus:ring-primary shadow-sm font-bold text-[8px]" 
-                    placeholder="Search place..." 
+                    className="pl-8 h-8 rounded-lg bg-white border-slate-200 focus:ring-primary shadow-sm font-bold text-[9px]" 
+                    placeholder="Search by center or service..." 
                     value={searchQuery}
-                    onChange={handleSearch}
+                    onChange={(e) => setSearchQuery(e.target.value)}
                   />
                 </div>
-                <Button variant="outline" size="icon" className="h-7 w-7 rounded-lg bg-white border-slate-200 shadow-sm active:scale-95" onClick={() => setSearchQuery('')}>
-                  <Filter className="w-3 h-3 text-slate-500" />
+                <Button variant="outline" size="icon" className="h-8 w-8 rounded-lg bg-white border-slate-200 shadow-sm active:scale-95" onClick={() => setSearchQuery('')}>
+                  <Filter className="w-3.5 h-3.5 text-slate-500" />
                 </Button>
               </div>
             </div>
 
-            {/* Map Card - Optimized for Visibility */}
-            <Card className="h-[320px] border-none relative overflow-hidden group shadow-lg rounded-2xl bg-slate-200">
+            {/* Map Component */}
+            <Card className="h-[360px] border-none relative overflow-hidden group shadow-lg rounded-[1.5rem] bg-slate-200">
               <Image 
                 src={mapImage}
                 alt="Map Background"
                 fill
-                className="object-cover opacity-80"
+                className="object-cover opacity-90 transition-transform duration-1000 group-hover:scale-105"
                 priority
                 data-ai-hint="Bangalore cityscape"
               />
-              <div className="absolute inset-0 bg-white/10 pointer-events-none" />
+              <div className="absolute inset-0 bg-white/5 pointer-events-none" />
               
               {/* Markers */}
               {filteredCenters.map((center) => (
@@ -151,33 +152,33 @@ export default function CitizenDashboard() {
                 >
                   <div 
                     onClick={() => setSelectedCenter(center)}
-                    className={`w-6 h-6 ${center.color} rounded-full border-2 border-white shadow-lg flex items-center justify-center text-white cursor-pointer hover:scale-110 transition-transform ${selectedCenter.id === center.id ? 'scale-125 ring-2 ring-white/50' : ''}`}
+                    className={`w-7 h-7 ${center.color} rounded-full border-2 border-white shadow-xl flex items-center justify-center text-white cursor-pointer hover:scale-110 transition-transform ${selectedCenter.id === center.id ? 'scale-125 ring-4 ring-white/50' : ''}`}
                   >
-                    <center.icon className="w-3 h-3" />
+                    <center.icon className="w-3.5 h-3.5" />
                   </div>
                 </div>
               ))}
 
-              <div className="absolute bottom-3 left-3 right-3">
-                <Card className="glass p-2 flex flex-col sm:flex-row justify-between items-center gap-3 shadow-xl rounded-xl border-white/50 border">
-                  <div className="flex items-center gap-2">
-                    <div className={`p-1.5 ${selectedCenter.color} rounded-lg text-white shadow-sm`}>
-                      <selectedCenter.icon className="w-3 h-3" />
+              <div className="absolute bottom-4 left-4 right-4">
+                <Card className="glass p-3 flex flex-col sm:flex-row justify-between items-center gap-3 shadow-2xl rounded-2xl border-white/50 border">
+                  <div className="flex items-center gap-3">
+                    <div className={`p-2 ${selectedCenter.color} rounded-xl text-white shadow-lg`}>
+                      <selectedCenter.icon className="w-4 h-4" />
                     </div>
                     <div>
-                      <h3 className="font-black text-slate-900 text-[10px] tracking-tight leading-none truncate max-w-[120px]">{selectedCenter.name}</h3>
-                      <p className="text-[7px] text-slate-500 font-bold flex items-center gap-1 mt-0.5">
-                        <Star className="w-2 h-2 text-google-yellow fill-google-yellow" />
-                        {selectedCenter.rating} • {selectedCenter.wait} wait
+                      <h3 className="font-black text-slate-900 text-xs tracking-tight leading-none truncate max-w-[150px]">{selectedCenter.name}</h3>
+                      <p className="text-[8px] text-slate-500 font-bold flex items-center gap-1 mt-1">
+                        <Star className="w-2.5 h-2.5 text-google-yellow fill-google-yellow" />
+                        {selectedCenter.rating} Rating • {selectedCenter.wait} predicted wait
                       </p>
                     </div>
                   </div>
                   <div className="flex gap-2 w-full sm:w-auto">
-                    <Button variant="outline" className="flex-1 sm:flex-none h-7 rounded-lg border-slate-200 font-black text-slate-600 bg-white text-[8px] px-2">
-                      <Navigation className="w-2.5 h-2.5 mr-1 text-primary" /> Map
+                    <Button variant="outline" className="flex-1 sm:flex-none h-9 rounded-xl border-slate-200 font-black text-slate-600 bg-white text-[9px] px-4">
+                      <Navigation className="w-3 h-3 mr-1.5 text-primary" /> Get Directions
                     </Button>
                     <Button 
-                      className="flex-[1.5] sm:flex-none bg-primary hover:bg-primary/90 text-white font-black px-3 h-7 rounded-lg shadow-md text-[8px] active:scale-95"
+                      className="flex-[1.5] sm:flex-none bg-primary hover:bg-primary/90 text-white font-black px-5 h-9 rounded-xl shadow-lg text-[9px] active:scale-95"
                       onClick={handleJoinQueue}
                     >
                       {t('joinQueue')}
@@ -187,21 +188,21 @@ export default function CitizenDashboard() {
               </div>
             </Card>
 
-            {/* Nearby List - Ensuring visibility of locations */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 overflow-x-auto pb-1">
-              {filteredCenters.map(center => (
+            {/* Sector List - Ensuring Visibility */}
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              {NEARBY_CENTERS.map(center => (
                 <Card 
                   key={center.id} 
-                  className={`p-2 cursor-pointer transition-all border-none ${selectedCenter.id === center.id ? 'bg-primary text-white' : 'bg-white text-slate-600'} shadow-sm hover:shadow-md rounded-xl shrink-0`}
+                  className={`p-3 cursor-pointer transition-all border-none ${selectedCenter.id === center.id ? 'bg-primary text-white' : 'bg-white text-slate-600'} shadow-sm hover:shadow-md rounded-2xl shrink-0 active:scale-95`}
                   onClick={() => setSelectedCenter(center)}
                 >
-                  <div className="flex items-center gap-2">
-                    <div className={`p-1 rounded-md ${selectedCenter.id === center.id ? 'bg-white/20' : center.color + '/10 ' + center.color.replace('bg-', 'text-')}`}>
-                      <center.icon className="w-3 h-3" />
+                  <div className="flex items-center gap-2.5">
+                    <div className={`p-1.5 rounded-lg ${selectedCenter.id === center.id ? 'bg-white/20' : center.color + '/10 ' + center.color.replace('bg-', 'text-')}`}>
+                      <center.icon className="w-3.5 h-3.5" />
                     </div>
                     <div className="overflow-hidden">
-                      <p className="text-[8px] font-black truncate">{center.name}</p>
-                      <p className="text-[7px] font-bold opacity-70">{center.wait}</p>
+                      <p className="text-[9px] font-black truncate">{center.name}</p>
+                      <p className={`text-[8px] font-bold ${selectedCenter.id === center.id ? 'opacity-80' : 'text-slate-400'}`}>{center.wait} wait</p>
                     </div>
                   </div>
                 </Card>
@@ -209,15 +210,18 @@ export default function CitizenDashboard() {
             </div>
           </div>
 
-          {/* Right Column: Tracker */}
+          {/* Right: Personal Queue Tracker */}
           <div className="lg:col-span-4 h-full">
              <QueueTracker position={5} total={42} />
           </div>
         </div>
 
-        {/* AI Features - Compact View */}
-        <section id="planner" className="space-y-2 pb-6">
-           <h2 className="text-sm font-black text-slate-900 tracking-tight">{t('smartPlanner')}</h2>
+        {/* AI Features */}
+        <section id="planner" className="space-y-3 pb-8">
+           <div className="flex items-center gap-2">
+             <Sparkles className="w-4 h-4 text-primary" />
+             <h2 className="text-xs font-black text-slate-900 tracking-tight uppercase tracking-widest">{t('smartPlanner')}</h2>
+           </div>
            <SmartPlanner />
         </section>
       </main>

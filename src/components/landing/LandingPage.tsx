@@ -27,8 +27,8 @@ export function LandingPage() {
   const NavItems = () => (
     <>
       <Link href="/" className="hover:text-primary transition-colors">Home</Link>
-      <Link href="/dashboard/citizen" className="hover:text-primary transition-colors">{t('findCenters')}</Link>
-      <Link href="/dashboard/admin" className="text-slate-400 hover:text-primary transition-colors">{t('staffDashboard')}</Link>
+      <Link href="/auth/citizen" className="hover:text-primary transition-colors">{t('findCenters')}</Link>
+      <Link href="/auth/staff" className="text-slate-400 hover:text-primary transition-colors">{t('staffDashboard')}</Link>
     </>
   )
 
@@ -65,7 +65,7 @@ export function LandingPage() {
           <div className="container mx-auto flex justify-between items-center max-w-[1400px]">
             <Logo />
             
-            <div className="hidden md:flex items-center gap-8 text-slate-600 text-[11px] font-black">
+            <div className="hidden md:flex items-center gap-8 text-slate-600 text-[11px] font-black uppercase tracking-widest">
               <NavItems />
               <LanguageSwitcher />
             </div>
@@ -82,7 +82,7 @@ export function LandingPage() {
                   <div className="flex flex-col gap-6 mt-12 text-xl font-black text-slate-800">
                     <NavItems />
                     <Button className="mt-4 bg-primary text-white h-14 rounded-xl font-black" asChild>
-                      <Link href="/dashboard/citizen">{t('getToken')}</Link>
+                      <Link href="/auth/citizen">{t('getToken')}</Link>
                     </Button>
                   </div>
                 </SheetContent>
@@ -109,12 +109,12 @@ export function LandingPage() {
 
             <div className="flex flex-col sm:flex-row gap-4 justify-center pt-6">
               <Button size="lg" className="bg-primary hover:bg-primary/90 text-white font-black px-8 h-14 text-sm rounded-2xl shadow-xl shadow-primary/20 transition-all hover:scale-105 active:scale-95" asChild>
-                <Link href="/dashboard/citizen">
+                <Link href="/auth/citizen">
                   <Zap className="w-4 h-4 mr-2 fill-white" /> {t('getToken')}
                 </Link>
               </Button>
               <Button size="lg" variant="outline" className="border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-black px-8 h-14 text-sm rounded-2xl shadow-sm transition-all hover:scale-105 active:scale-95" asChild>
-                <Link href="/dashboard/citizen#planner">
+                <Link href="/auth/citizen">
                   {t('howItWorks')}
                 </Link>
               </Button>
@@ -186,7 +186,7 @@ export function LandingPage() {
                  </div>
                  <p className="text-xs text-slate-600 font-bold">"Wait time at MG Road Branch has increased. I suggest moving your slot to Indiranagar Branch (4km away) for instant service."</p>
                  <Button className="w-full mt-5 h-11 bg-primary text-white rounded-xl font-black shadow-lg shadow-primary/20 text-xs active:scale-95 transition-transform" asChild>
-                   <Link href="/dashboard/citizen">Accept Suggestion</Link>
+                   <Link href="/auth/citizen">Accept Suggestion</Link>
                  </Button>
                </div>
             </Card>
