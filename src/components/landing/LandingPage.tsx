@@ -75,7 +75,7 @@ export function LandingPage() {
                   <LogIn className="w-5 h-5 mr-2" /> Citizen Login
                 </Link>
               </Button>
-              <Button size="lg" variant="outline" className="border-white/20 hover:bg-white/10 text-white font-bold px-8 h-14 text-lg">
+              <Button size="lg" className="bg-transparent border-2 border-white/40 hover:bg-white/10 text-white font-bold px-8 h-14 text-lg">
                 How it works
               </Button>
             </div>
