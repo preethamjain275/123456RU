@@ -1,3 +1,16 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "bangalore-city",
+      "description": "Bangalore cityscape drone footage placeholder",
+      "imageUrl": "https://images.unsplash.com/photo-1596402184320-417d7178b2cd?q=80&w=2070&auto=format&fit=crop",
+      "imageHint": "Bangalore cityscape"
+    },
+    {
+      "id": "hero-bg",
+      "description": "Abstract background for hero card",
+      "imageUrl": "https://picsum.photos/seed/queue/1200/800",
+      "imageHint": "Abstract technology"
+    }
+  ]
 }
