@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useState, useMemo } from 'react'
@@ -6,7 +5,7 @@ import { AIChatbot } from '@/components/citizen/AIChatbot'
 import { QueueTracker } from '@/components/citizen/QueueTracker'
 import { SmartPlanner } from '@/components/citizen/SmartPlanner'
 import { Card } from '@/components/ui/card'
-import { MapPin, Search, Filter, Bell, User, Star, Hospital, Building2, Zap, Navigation, BrainCircuit, ArrowRight } from 'lucide-react'
+import { MapPin, Search, Filter, Bell, User, Star, Hospital, Building2, Zap, Navigation, BrainCircuit, ArrowRight, Sparkles } from 'lucide-react'
 import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
 import { Footer } from '@/components/layout/Footer'
@@ -85,7 +84,7 @@ export default function CitizenDashboard() {
       </header>
 
       <main className="flex-1 container mx-auto px-4 py-3 space-y-4 max-w-[1400px] overflow-auto">
-        {/* AI Banner - High Impact but Small Text */}
+        {/* AI Banner */}
         <div className="bg-primary/5 border border-primary/10 rounded-xl p-3 flex flex-col md:flex-row items-center justify-between gap-3 shrink-0">
            <div className="flex items-center gap-2.5">
              <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center text-white shadow-sm">
@@ -188,7 +187,7 @@ export default function CitizenDashboard() {
               </div>
             </Card>
 
-            {/* Sector List - Ensuring Visibility */}
+            {/* Sector List */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
               {NEARBY_CENTERS.map(center => (
                 <Card 
