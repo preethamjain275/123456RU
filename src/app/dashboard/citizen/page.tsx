@@ -6,7 +6,7 @@ import { AIChatbot } from '@/components/citizen/AIChatbot'
 import { QueueTracker } from '@/components/citizen/QueueTracker'
 import { SmartPlanner } from '@/components/citizen/SmartPlanner'
 import { Card } from '@/components/ui/card'
-import { MapPin, Search, Filter, Bell, User, Star, Hospital, Building2, Zap, Navigation } from 'lucide-react'
+import { MapPin, Search, Filter, Bell, User, Star, Hospital, Building2, Zap, Navigation, BrainCircuit, ArrowRight } from 'lucide-react'
 import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
 import { Footer } from '@/components/layout/Footer'
@@ -56,6 +56,22 @@ export default function CitizenDashboard() {
       </header>
 
       <main className="container mx-auto px-6 py-10 space-y-12 max-w-[1400px]">
+        {/* AI Proactive Suggestion Banner */}
+        <div className="bg-primary/5 border-2 border-primary/10 rounded-[2.5rem] p-8 flex flex-col md:flex-row items-center justify-between gap-6 animate-in slide-in-from-top duration-700">
+           <div className="flex items-center gap-6">
+             <div className="w-20 h-20 bg-primary rounded-3xl flex items-center justify-center text-white shadow-xl shadow-primary/20">
+               <BrainCircuit className="w-10 h-10" />
+             </div>
+             <div>
+               <h3 className="text-2xl font-black text-slate-900">AI Load Balancer Alert</h3>
+               <p className="text-slate-600 font-bold max-w-xl">"Victoria Hospital is currently experiencing a 40% surge. We suggest visiting the <b>Fort Health Clinic</b> (800m away) for immediate service."</p>
+             </div>
+           </div>
+           <Button size="lg" className="bg-primary text-white font-black rounded-2xl h-16 px-8 hover:scale-105 transition-all shadow-xl shadow-primary/20">
+             Route Me Instead <ArrowRight className="w-5 h-5 ml-2" />
+           </Button>
+        </div>
+
         {/* Find & Tracker Section */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <div className="lg:col-span-7 space-y-8 overflow-hidden">
@@ -85,7 +101,7 @@ export default function CitizenDashboard() {
               <div 
                 className="absolute inset-0 bg-cover bg-center transition-transform duration-1000 group-hover:scale-105"
                 style={{ backgroundImage: `url('https://images.unsplash.com/photo-1596402184320-417d7178b2cd?q=80&w=2070&auto=format&fit=crop')` }}
-                data-ai-hint="Bangalore map"
+                data-ai-hint="Bangalore cityscape"
               />
               <div className="absolute inset-0 bg-white/10 pointer-events-none backdrop-blur-[1px]" />
               
@@ -144,7 +160,7 @@ export default function CitizenDashboard() {
 
         {/* AI Features */}
         <section id="planner" className="space-y-8 scroll-mt-24">
-           <h2 className="text-3xl font-black text-slate-900 tracking-tight">AI Visit Planning</h2>
+           <h2 className="text-3xl font-black text-slate-900 tracking-tight">AI Ecosystem</h2>
            <SmartPlanner />
         </section>
 

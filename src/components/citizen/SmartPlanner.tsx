@@ -6,7 +6,7 @@ import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
-import { Calendar, Clock, AlertTriangle, FileText, Loader2, Sparkles } from 'lucide-react'
+import { Calendar, Clock, AlertTriangle, FileText, Loader2, Sparkles, ShieldCheck, CheckCircle2 } from 'lucide-react'
 import { smartVisitPlanner, type SmartVisitPlannerOutput } from '@/ai/flows/smart-visit-planner-flow'
 import { Badge } from '@/components/ui/badge'
 
@@ -45,9 +45,9 @@ export function SmartPlanner() {
             <div className="p-2 bg-primary/10 rounded-xl">
               <Sparkles className="w-6 h-6 text-primary" />
             </div>
-            Smart Visit Planner
+            Smart Visit Planner & Document Pre-Check
           </CardTitle>
-          <p className="text-sm text-slate-500 font-medium">Predict crowd levels and required documents with AI.</p>
+          <p className="text-sm text-slate-500 font-bold">Gemini AI will analyze your request to ensure you have everything needed.</p>
         </div>
       </CardHeader>
       <CardContent className="p-8">
@@ -55,7 +55,7 @@ export function SmartPlanner() {
           <div className="space-y-3">
             <label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Service Center</label>
             <Select value={center} onValueChange={setCenter}>
-              <SelectTrigger className="h-12 rounded-2xl border-slate-200">
+              <SelectTrigger className="h-12 rounded-2xl border-slate-200 font-bold">
                 <SelectValue placeholder="Select center" />
               </SelectTrigger>
               <SelectContent>
@@ -65,7 +65,7 @@ export function SmartPlanner() {
           </div>
           <div className="space-y-3">
             <label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Visit Date</label>
-            <Input type="date" className="h-12 rounded-2xl border-slate-200" value={date} onChange={(e) => setDate(e.target.value)} />
+            <Input type="date" className="h-12 rounded-2xl border-slate-200 font-bold" value={date} onChange={(e) => setDate(e.target.value)} />
           </div>
           <div className="flex items-end">
             <Button 
@@ -73,7 +73,7 @@ export function SmartPlanner() {
               onClick={handlePlan} 
               disabled={isLoading || !center || !date}
             >
-              {isLoading ? <Loader2 className="w-5 h-5 animate-spin" /> : "Plan My Visit"}
+              {isLoading ? <Loader2 className="w-5 h-5 animate-spin" /> : "Plan with AI Intelligence"}
             </Button>
           </div>
         </div>
@@ -87,12 +87,12 @@ export function SmartPlanner() {
                   Best Time
                 </div>
                 <div className="text-3xl font-black text-blue-900">{result.bestTimeToVisit}</div>
-                <p className="text-xs text-blue-700/70 font-bold">Recommended for minimum wait time.</p>
+                <p className="text-xs text-blue-700/70 font-bold">Recommended window for minimum footfall.</p>
               </Card>
               <Card className="bg-green-50/50 border-none p-8 space-y-4 rounded-3xl">
                 <div className="flex items-center gap-3 text-sm font-black text-green-600 uppercase tracking-widest">
                   <AlertTriangle className="w-5 h-5" />
-                  Crowd Level
+                  AI Prediction
                 </div>
                 <div>
                   <Badge className={`text-xl font-black px-6 py-2 rounded-2xl border-none ${
@@ -101,23 +101,38 @@ export function SmartPlanner() {
                     {result.expectedCrowdLevel}
                   </Badge>
                 </div>
-                <p className="text-xs text-green-700/70 font-bold">Based on historical data for this date.</p>
+                <p className="text-xs text-green-700/70 font-bold">Live crowd intelligence for this date.</p>
               </Card>
             </div>
             
-            <Card className="border-slate-100 p-8 space-y-6 rounded-3xl bg-slate-50/50">
-              <div className="flex items-center gap-3 text-sm font-black text-slate-800 uppercase tracking-widest">
-                <FileText className="w-5 h-5 text-red-500" />
-                Required Documents Checklist
+            <Card className="border-primary/10 p-8 space-y-6 rounded-[2.5rem] bg-white shadow-xl">
+              <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                <div className="flex items-center gap-3 text-sm font-black text-slate-800 uppercase tracking-widest">
+                  <ShieldCheck className="w-6 h-6 text-accent" />
+                  AI-Generated Document Checklist
+                </div>
+                <Badge className="bg-accent/10 text-accent border-none font-black px-4 py-1.5 rounded-xl">Verified by Gemini</Badge>
               </div>
-              <ul className="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {result.documentsNeeded.map((doc, idx) => (
-                  <li key={idx} className="flex items-center gap-4 text-sm font-bold text-slate-700 bg-white p-4 rounded-2xl border border-slate-100 shadow-sm animate-in slide-in-from-left duration-300" style={{ animationDelay: `${idx * 100}ms` }}>
-                    <div className="w-3 h-3 rounded-full bg-primary" />
-                    {doc}
-                  </li>
+                  <div key={idx} className="flex items-center justify-between gap-4 bg-slate-50 p-6 rounded-2xl border border-slate-100 group hover:border-accent transition-all animate-in slide-in-from-left duration-300" style={{ animationDelay: `${idx * 100}ms` }}>
+                    <div className="flex items-center gap-4">
+                      <div className="w-3 h-3 rounded-full bg-accent" />
+                      <span className="font-bold text-slate-700">{doc}</span>
+                    </div>
+                    <CheckCircle2 className="w-5 h-5 text-slate-200 group-hover:text-accent transition-colors" />
+                  </div>
                 ))}
-              </ul>
+              </div>
+              
+              <div className="p-6 bg-slate-900 text-white rounded-3xl flex items-center justify-between">
+                <div>
+                  <p className="text-xs font-black uppercase tracking-widest text-slate-400 mb-1">QueueSmart Protip</p>
+                  <p className="text-sm font-bold">"Bring your original Aadhaar Card and a mobile number linked to it for OTP verification."</p>
+                </div>
+                <Sparkles className="w-8 h-8 text-google-yellow fill-google-yellow" />
+              </div>
             </Card>
           </div>
         )}
