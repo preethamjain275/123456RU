@@ -24,10 +24,10 @@
     --border: 214 32% 91%;
     --input: 214 32% 91%;
     --ring: 217 89% 61%;
-    --chart-1: 217 89% 61%;
-    --chart-2: 152 70% 41%;
+    --chart-1: 217 89% 61%; /* Blue */
+    --chart-2: 152 70% 41%; /* Green */
     --chart-3: 45 100% 51%; /* Google Yellow */
-    --chart-4: 4 90% 58%;
+    --chart-4: 4 90% 58%; /* Red */
     --chart-5: 280 60% 50%;
     --radius: 1rem;
   }
@@ -55,4 +55,12 @@
 
 .google-card {
   @apply rounded-2xl border border-slate-100 bg-white transition-all duration-200 hover:shadow-lg;
+}
+
+.bg-google-yellow {
+  background-color: hsl(45 100% 51%);
+}
+
+.text-google-yellow {
+  color: hsl(45 100% 51%);
 }
