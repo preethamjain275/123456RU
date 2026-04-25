@@ -5,8 +5,8 @@ import { useState } from 'react'
 import { AIChatbot } from '@/components/citizen/AIChatbot'
 import { QueueTracker } from '@/components/citizen/QueueTracker'
 import { SmartPlanner } from '@/components/citizen/SmartPlanner'
-import { Card, CardContent } from '@/components/ui/card'
-import { MapPin, Search, Filter, Bell, User, Star, Hospital, Building2, CreditCard, Zap, Navigation } from 'lucide-react'
+import { Card } from '@/components/ui/card'
+import { MapPin, Search, Filter, Bell, User, Star, Hospital, Building2, Zap, Navigation } from 'lucide-react'
 import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
 import { Footer } from '@/components/layout/Footer'
@@ -26,7 +26,7 @@ export default function CitizenDashboard() {
     <div className="min-h-screen bg-slate-50">
       {/* Header */}
       <header className="bg-white border-b border-slate-200 py-4 px-8 sticky top-0 z-40 shadow-sm">
-        <div className="container mx-auto flex justify-between items-center">
+        <div className="container mx-auto flex justify-between items-center max-w-[1400px]">
           <div className="flex items-center gap-4">
             <div className="flex gap-0.5">
                <div className="w-2 h-7 bg-primary rounded-full" />
@@ -55,10 +55,10 @@ export default function CitizenDashboard() {
         </div>
       </header>
 
-      <main className="container mx-auto px-6 py-10 space-y-12 max-w-[1500px]">
+      <main className="container mx-auto px-6 py-10 space-y-12 max-w-[1400px]">
         {/* Find & Tracker Section */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          <div className="lg:col-span-7 space-y-8">
+          <div className="lg:col-span-7 space-y-8 overflow-hidden">
             <div className="flex flex-col sm:flex-row gap-6 items-start sm:items-end justify-between">
               <div>
                 <h2 className="text-3xl font-black text-slate-900 tracking-tight flex items-center gap-3">
@@ -80,8 +80,8 @@ export default function CitizenDashboard() {
               </div>
             </div>
 
-            {/* Map Placeholder */}
-            <Card className="google-card h-[550px] border-none relative overflow-hidden group shadow-2xl rounded-[2.5rem] bg-slate-200">
+            {/* Map Card */}
+            <Card className="google-card h-[500px] border-none relative overflow-hidden group shadow-2xl rounded-[2.5rem] bg-slate-200">
               <div 
                 className="absolute inset-0 bg-cover bg-center transition-transform duration-1000 group-hover:scale-105"
                 style={{ backgroundImage: `url('https://images.unsplash.com/photo-1596402184320-417d7178b2cd?q=80&w=2070&auto=format&fit=crop')` }}
@@ -89,7 +89,7 @@ export default function CitizenDashboard() {
               />
               <div className="absolute inset-0 bg-white/10 pointer-events-none backdrop-blur-[1px]" />
               
-              {/* Interactive Markers */}
+              {/* Markers */}
               {NEARBY_CENTERS.map((center) => (
                 <div 
                   key={center.id}
@@ -108,27 +108,27 @@ export default function CitizenDashboard() {
               ))}
 
               <div className="absolute bottom-6 left-6 right-6">
-                <Card className="glass p-5 flex flex-col md:flex-row justify-between items-center gap-4 shadow-[0_24px_48px_-12px_rgba(0,0,0,0.15)] rounded-[2rem] border-white/50 border animate-in slide-in-from-bottom-6 duration-500">
+                <Card className="glass p-4 sm:p-5 flex flex-col md:flex-row justify-between items-center gap-4 shadow-[0_24px_48px_-12px_rgba(0,0,0,0.15)] rounded-[2rem] border-white/50 border animate-in slide-in-from-bottom-6 duration-500">
                   <div className="flex items-center gap-4">
-                    <div className={`p-4 ${selectedCenter.color} rounded-2xl text-white shadow-lg`}>
-                      <selectedCenter.icon className="w-6 h-6" />
+                    <div className={`p-3 sm:p-4 ${selectedCenter.color} rounded-2xl text-white shadow-lg shrink-0`}>
+                      <selectedCenter.icon className="w-5 h-5 sm:w-6 sm:h-6" />
                     </div>
                     <div>
-                      <h3 className="font-black text-slate-900 text-xl tracking-tight leading-none">{selectedCenter.name}</h3>
+                      <h3 className="font-black text-slate-900 text-lg sm:text-xl tracking-tight leading-none truncate max-w-[150px] sm:max-w-none">{selectedCenter.name}</h3>
                       <div className="flex items-center gap-2 mt-1.5">
                         <Badge variant="secondary" className="bg-slate-100 text-slate-500 font-black px-2 py-0.5 rounded-md border-none text-[9px]">{selectedCenter.type}</Badge>
-                        <p className="text-sm text-slate-500 font-bold flex items-center gap-1">
+                        <p className="text-xs sm:text-sm text-slate-500 font-bold flex items-center gap-1">
                           <Star className="w-3.5 h-3.5 text-google-yellow fill-google-yellow" />
-                          {selectedCenter.rating} • <span className="text-primary font-black">Expected: {selectedCenter.wait}</span>
+                          {selectedCenter.rating}
                         </p>
                       </div>
                     </div>
                   </div>
-                  <div className="flex gap-3 w-full md:w-auto">
-                    <Button variant="outline" className="flex-1 md:flex-none h-14 rounded-xl border-slate-200 font-black text-slate-600 bg-white hover:bg-slate-50 active:scale-95 transition-all text-sm px-6">
-                      <Navigation className="w-4 h-4 mr-2 text-primary" /> Directions
+                  <div className="flex gap-2 sm:gap-3 w-full md:w-auto">
+                    <Button variant="outline" className="flex-1 md:flex-none h-12 rounded-xl border-slate-200 font-black text-slate-600 bg-white hover:bg-slate-50 active:scale-95 transition-all text-xs px-4">
+                      <Navigation className="w-4 h-4 mr-1 text-primary" /> Directions
                     </Button>
-                    <Button className="flex-[2] md:flex-none bg-primary hover:bg-primary/90 text-white font-black px-8 h-14 rounded-xl shadow-xl shadow-primary/30 text-base active:scale-95 transition-all">
+                    <Button className="flex-[2] md:flex-none bg-primary hover:bg-primary/90 text-white font-black px-6 h-12 rounded-xl shadow-xl shadow-primary/30 text-sm active:scale-95 transition-all">
                       Join Queue
                     </Button>
                   </div>
@@ -137,25 +137,25 @@ export default function CitizenDashboard() {
             </Card>
           </div>
 
-          <div className="lg:col-span-5">
+          <div className="lg:col-span-5 h-full">
              <QueueTracker position={5} total={42} />
           </div>
         </div>
 
         {/* AI Features */}
-        <section className="space-y-8">
+        <section id="planner" className="space-y-8 scroll-mt-24">
            <h2 className="text-3xl font-black text-slate-900 tracking-tight">AI Visit Planning</h2>
            <SmartPlanner />
         </section>
 
         {/* History */}
-        <section id="tokens" className="space-y-8">
+        <section id="tokens" className="space-y-8 scroll-mt-24">
           <div className="flex justify-between items-end">
             <div>
               <h2 className="text-3xl font-black text-slate-900 tracking-tight">Booking History</h2>
               <p className="text-slate-500 font-bold mt-1 text-sm">Records of your previous visits and digital receipts.</p>
             </div>
-            <Button variant="link" className="font-black text-primary text-base active:scale-95 transition-transform">View Detailed Activity</Button>
+            <Button variant="link" className="font-black text-primary text-base active:scale-95 transition-transform">View Activity</Button>
           </div>
           
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
