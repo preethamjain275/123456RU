@@ -5,31 +5,31 @@
 
 @layer base {
   :root {
-    --background: 220 10% 97%;
-    --foreground: 220 45% 15%;
+    --background: 0 0% 100%;
+    --foreground: 222 47% 11%;
     --card: 0 0% 100%;
-    --card-foreground: 220 45% 15%;
+    --card-foreground: 222 47% 11%;
     --popover: 0 0% 100%;
-    --popover-foreground: 220 45% 15%;
-    --primary: 220 45% 35%;
+    --popover-foreground: 222 47% 11%;
+    --primary: 217 89% 61%; /* Google Blue */
     --primary-foreground: 0 0% 100%;
-    --secondary: 220 15% 90%;
-    --secondary-foreground: 220 45% 35%;
-    --muted: 220 15% 94%;
-    --muted-foreground: 220 20% 45%;
-    --accent: 250 70% 55%;
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 222 47% 11%;
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 16% 47%;
+    --accent: 152 70% 41%; /* Google Green */
     --accent-foreground: 0 0% 100%;
-    --destructive: 0 84% 60%;
+    --destructive: 4 90% 58%; /* Google Red */
     --destructive-foreground: 0 0% 100%;
-    --border: 220 15% 85%;
-    --input: 220 15% 85%;
-    --ring: 250 70% 55%;
-    --chart-1: 220 45% 35%;
-    --chart-2: 250 70% 55%;
-    --chart-3: 200 60% 45%;
-    --chart-4: 160 50% 40%;
-    --chart-5: 350 60% 50%;
-    --radius: 0.75rem;
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 217 89% 61%;
+    --chart-1: 217 89% 61%;
+    --chart-2: 152 70% 41%;
+    --chart-3: 45 100% 51%; /* Google Yellow */
+    --chart-4: 4 90% 58%;
+    --chart-5: 280 60% 50%;
+    --radius: 1rem;
   }
 }
 
@@ -43,28 +43,16 @@
 }
 
 .glass {
-  background: rgba(255, 255, 255, 0.7);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(0, 0, 0, 0.05);
 }
 
-.dark-glass {
-  background: rgba(0, 0, 0, 0.6);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+.google-shadow {
+  box-shadow: 0 1px 2px 0 rgba(60,64,67,.3), 0 1px 3px 1px rgba(60,64,67,.15);
 }
 
-.animate-pulse-subtle {
-  animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-}
-
-@keyframes pulse {
-  0%, 100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: .8;
-  }
+.google-card {
+  @apply rounded-2xl border border-slate-100 bg-white transition-all duration-200 hover:shadow-lg;
 }

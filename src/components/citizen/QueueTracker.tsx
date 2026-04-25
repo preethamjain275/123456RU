@@ -1,10 +1,10 @@
 
 "use client"
 
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import { Card, CardContent } from '@/components/ui/card'
 import { PieChart, Pie, Cell, ResponsiveContainer } from 'recharts'
-import { Clock, Users, ArrowUpRight, Bell, BellOff } from 'lucide-react'
+import { Clock, Users, ArrowUpRight, Bell, BellOff, Sparkles } from 'lucide-react'
 import { Switch } from '@/components/ui/switch'
 import { Badge } from '@/components/ui/badge'
 
@@ -14,39 +14,44 @@ export function QueueTracker({ position, total }: { position: number, total: num
     { name: 'Ahead', value: position - 1 },
     { name: 'Total', value: total - (position - 1) },
   ]
-  const COLORS = ['#7342F5', '#E2E8F0']
+  const COLORS = ['#4285F4', '#F1F5F9']
 
   return (
-    <Card className="shadow-2xl border-none overflow-hidden glass">
-      <CardContent className="p-8 space-y-8">
+    <Card className="border-none shadow-2xl rounded-3xl overflow-hidden bg-white">
+      <CardContent className="p-10 space-y-10">
         <div className="flex justify-between items-start">
-          <div className="space-y-1">
+          <div className="space-y-2">
             <div className="flex items-center gap-2">
-              <div className="w-2 h-2 bg-red-500 rounded-full animate-pulse" />
-              <span className="text-[10px] font-bold uppercase tracking-tighter text-red-500">Live Status</span>
+              <span className="relative flex h-3 w-3">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-3 w-3 bg-red-500"></span>
+              </span>
+              <span className="text-[10px] font-black uppercase tracking-widest text-red-500">Live Queue Status</span>
             </div>
-            <h2 className="text-3xl font-extrabold text-primary">Victoria Hospital</h2>
-            <p className="text-muted-foreground text-sm font-medium">OPD Consultation • BLR-HOSP-2024-042</p>
+            <h2 className="text-2xl font-black text-slate-900 tracking-tight">Victoria Hospital</h2>
+            <p className="text-slate-500 text-sm font-bold">OPD Consultation • #BLR-42</p>
           </div>
-          <div className="flex items-center gap-3 bg-slate-50 p-2 rounded-xl border">
-            <span className="text-xs font-bold text-slate-500">{isNotified ? <Bell className="w-4 h-4"/> : <BellOff className="w-4 h-4"/>}</span>
-            <Switch checked={isNotified} onCheckedChange={setIsNotified} />
+          <div className="flex items-center gap-4 bg-slate-50 p-3 rounded-2xl border border-slate-100">
+            {isNotified ? <Bell className="w-5 h-5 text-primary fill-primary/10"/> : <BellOff className="w-5 h-5 text-slate-300"/>}
+            <Switch checked={isNotified} onCheckedChange={setIsNotified} className="data-[state=checked]:bg-primary" />
           </div>
         </div>
 
-        <div className="flex flex-col md:flex-row items-center justify-around gap-8">
-          <div className="relative w-64 h-64">
+        <div className="flex flex-col items-center justify-center gap-10">
+          <div className="relative w-72 h-72">
             <ResponsiveContainer width="100%" height="100%">
               <PieChart>
                 <Pie
                   data={data}
                   cx="50%"
                   cy="50%"
-                  innerRadius={80}
-                  outerRadius={100}
-                  paddingAngle={5}
+                  innerRadius={100}
+                  outerRadius={130}
+                  paddingAngle={8}
                   dataKey="value"
                   stroke="none"
+                  startAngle={90}
+                  endAngle={450}
                 >
                   {data.map((entry, index) => (
                     <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
@@ -55,38 +60,40 @@ export function QueueTracker({ position, total }: { position: number, total: num
               </PieChart>
             </ResponsiveContainer>
             <div className="absolute inset-0 flex flex-col items-center justify-center">
-              <span className="text-5xl font-black text-primary">#{position}</span>
-              <span className="text-[10px] font-bold uppercase text-slate-400">Position</span>
+              <span className="text-7xl font-black text-primary drop-shadow-sm">#{position}</span>
+              <span className="text-[10px] font-black uppercase text-slate-400 tracking-[0.2em] mt-2">Position</span>
             </div>
           </div>
 
-          <div className="grid grid-cols-1 gap-4 w-full md:w-auto">
-            <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 space-y-1 flex flex-col items-center md:items-start min-w-[200px]">
-              <div className="flex items-center gap-2 text-slate-400 font-bold text-[10px] uppercase">
-                <Clock className="w-3 h-3" /> Estimated Wait
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 w-full">
+            <div className="bg-slate-50 rounded-3xl p-8 space-y-3 flex flex-col items-center border border-slate-100 shadow-inner">
+              <div className="flex items-center gap-2 text-slate-400 font-black text-[10px] uppercase tracking-widest">
+                <Clock className="w-4 h-4 text-primary" /> Estimated Wait
               </div>
-              <div className="text-3xl font-black text-primary">~24 <span className="text-sm font-medium text-slate-400">min</span></div>
-              <Badge variant="outline" className="text-[10px] bg-slate-50">Predicted by Gemini AI</Badge>
+              <div className="text-4xl font-black text-slate-800">~24 <span className="text-sm font-bold text-slate-400">min</span></div>
+              <Badge className="bg-primary/10 text-primary border-none font-bold py-1 px-4 flex items-center gap-1">
+                <Sparkles className="w-3 h-3" /> AI Predicted
+              </Badge>
             </div>
             
-            <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 space-y-1 flex flex-col items-center md:items-start min-w-[200px]">
-              <div className="flex items-center gap-2 text-slate-400 font-bold text-[10px] uppercase">
-                <Users className="w-3 h-3" /> Currently Serving
+            <div className="bg-slate-50 rounded-3xl p-8 space-y-3 flex flex-col items-center border border-slate-100 shadow-inner">
+              <div className="flex items-center gap-2 text-slate-400 font-black text-[10px] uppercase tracking-widest">
+                <Users className="w-4 h-4 text-accent" /> Currently Serving
               </div>
-              <div className="text-3xl font-black text-accent">#038</div>
-              <div className="text-[10px] text-slate-400">Next update in 2 mins</div>
+              <div className="text-4xl font-black text-slate-800">#038</div>
+              <div className="text-[10px] text-slate-400 font-bold">Refreshing in 2 mins...</div>
             </div>
           </div>
         </div>
 
-        <div className="bg-primary/5 rounded-2xl p-4 flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 bg-white rounded-xl shadow-sm flex items-center justify-center text-primary font-bold">
+        <div className="bg-primary/5 rounded-3xl p-6 flex items-center justify-between border border-primary/10">
+          <div className="flex items-center gap-4">
+            <div className="w-12 h-12 bg-white rounded-2xl shadow-sm flex items-center justify-center text-primary font-black border border-primary/10">
               <ArrowUpRight className="w-6 h-6" />
             </div>
             <div>
-              <p className="text-sm font-bold text-primary">Your turn is arriving soon!</p>
-              <p className="text-xs text-slate-500">We'll notify you when you are 3 positions away.</p>
+              <p className="text-sm font-black text-slate-800">Your turn is arriving soon!</p>
+              <p className="text-xs text-slate-500 font-bold">Stay near counter 04. You are next but four.</p>
             </div>
           </div>
         </div>
