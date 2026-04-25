@@ -11,6 +11,9 @@ import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
 import { Footer } from '@/components/layout/Footer'
 import { Badge } from '@/components/ui/badge'
+import { useLanguage } from '@/components/providers/LanguageProvider'
+import { LanguageSwitcher } from '@/components/layout/LanguageSwitcher'
+import { toast } from '@/hooks/use-toast'
 
 const NEARBY_CENTERS = [
   { id: 1, name: "Victoria Hospital", type: "Hospital", wait: "24m", rating: "4.2", color: "bg-destructive", icon: Hospital, coords: "top-[30%] left-[40%]" },
@@ -21,6 +24,14 @@ const NEARBY_CENTERS = [
 
 export default function CitizenDashboard() {
   const [selectedCenter, setSelectedCenter] = useState(NEARBY_CENTERS[0])
+  const { t } = useLanguage()
+
+  const handleJoinQueue = () => {
+    toast({
+      title: "Queue Joined!",
+      description: `You have successfully joined the queue at ${selectedCenter.name}. Your token is #BLR-42.`,
+    })
+  }
 
   return (
     <div className="min-h-screen bg-slate-50">
@@ -34,10 +45,11 @@ export default function CitizenDashboard() {
                <div className="w-1.5 h-6 bg-google-yellow rounded-full" />
                <div className="w-1.5 h-6 bg-accent rounded-full" />
             </div>
-            <h1 className="text-xl font-black tracking-tighter text-slate-900 ml-1">QueueSmart</h1>
+            <h1 className="text-lg font-black tracking-tighter text-slate-900 ml-1">QueueSmart</h1>
           </div>
           
           <div className="flex items-center gap-4">
+            <LanguageSwitcher />
             <Button variant="ghost" size="icon" className="relative text-slate-400 hover:text-primary transition-all active:scale-95">
               <Bell className="w-4 h-4" />
               <span className="absolute top-2 right-2 w-2 h-2 bg-destructive rounded-full border-2 border-white" />
@@ -55,55 +67,61 @@ export default function CitizenDashboard() {
         </div>
       </header>
 
-      <main className="container mx-auto px-6 py-8 space-y-10 max-w-[1400px]">
+      <main className="container mx-auto px-6 py-6 space-y-8 max-w-[1400px]">
         {/* AI Proactive Suggestion Banner */}
-        <div className="bg-primary/5 border-2 border-primary/10 rounded-[2rem] p-6 flex flex-col md:flex-row items-center justify-between gap-6">
-           <div className="flex items-center gap-5">
-             <div className="w-14 h-14 bg-primary rounded-2xl flex items-center justify-center text-white shadow-lg shadow-primary/20">
-               <BrainCircuit className="w-7 h-7" />
+        <div className="bg-primary/5 border-2 border-primary/10 rounded-[2rem] p-5 flex flex-col md:flex-row items-center justify-between gap-4">
+           <div className="flex items-center gap-4">
+             <div className="w-12 h-12 bg-primary rounded-2xl flex items-center justify-center text-white shadow-lg shadow-primary/20">
+               <BrainCircuit className="w-6 h-6" />
              </div>
              <div>
-               <h3 className="text-lg font-black text-slate-900">AI Load Balancer Alert</h3>
-               <p className="text-xs text-slate-600 font-bold max-w-xl">"Victoria Hospital is currently experiencing a 40% surge. We suggest visiting the <b>Fort Health Clinic</b> (800m away) for immediate service."</p>
+               <h3 className="text-base font-black text-slate-900">AI Load Balancer Alert</h3>
+               <p className="text-[10px] text-slate-600 font-bold max-w-xl">"Victoria Hospital is currently experiencing a 40% surge. We suggest visiting the <b>Fort Health Clinic</b> (800m away) for immediate service."</p>
              </div>
            </div>
-           <Button className="bg-primary text-white font-black rounded-xl h-12 px-6 hover:scale-105 transition-all shadow-lg shadow-primary/20 text-xs">
-             Route Me Instead <ArrowRight className="w-4 h-4 ml-2" />
+           <Button 
+            className="bg-primary text-white font-black rounded-xl h-10 px-5 hover:scale-105 transition-all shadow-lg shadow-primary/20 text-[10px] active:scale-95"
+            onClick={() => {
+              setSelectedCenter(NEARBY_CENTERS[0]);
+              toast({ title: "Redirected", description: "Rerouting you to Fort Health Clinic for faster service." });
+            }}
+          >
+             Route Me Instead <ArrowRight className="w-3.5 h-3.5 ml-2" />
            </Button>
         </div>
 
         {/* Find & Tracker Section */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          <div className="lg:col-span-7 space-y-6 overflow-hidden">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div className="lg:col-span-7 space-y-4 overflow-hidden">
             <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-end justify-between">
               <div>
-                <h2 className="text-2xl font-black text-slate-900 tracking-tight flex items-center gap-2">
+                <h2 className="text-xl font-black text-slate-900 tracking-tight flex items-center gap-2">
                   <div className="p-1.5 bg-destructive/10 rounded-lg">
-                    <MapPin className="w-5 h-5 text-destructive" />
+                    <MapPin className="w-4 h-4 text-destructive" />
                   </div>
-                  Namma Bengaluru Map
+                  {t('nammaBengaluru')}
                 </h2>
-                <p className="text-slate-500 font-bold mt-1 text-xs">Find live status of hospitals, banks & more.</p>
+                <p className="text-slate-500 font-bold mt-1 text-[10px]">Find live status of hospitals, banks & more.</p>
               </div>
               <div className="flex gap-2 w-full sm:w-auto">
-                <div className="relative flex-1 sm:w-56">
-                  <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-slate-400" />
-                  <Input className="pl-9 h-10 rounded-lg bg-white border-slate-200 focus:ring-primary shadow-sm font-bold text-xs" placeholder="Area or service name..." />
+                <div className="relative flex-1 sm:w-48">
+                  <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3 h-3 text-slate-400" />
+                  <Input className="pl-8 h-9 rounded-lg bg-white border-slate-200 focus:ring-primary shadow-sm font-bold text-[10px]" placeholder="Area or service name..." />
                 </div>
-                <Button variant="outline" size="icon" className="h-10 w-10 rounded-lg bg-white border-slate-200 shadow-sm hover:bg-slate-50 active:scale-95 transition-transform">
-                  <Filter className="w-4 h-4 text-slate-500" />
+                <Button variant="outline" size="icon" className="h-9 w-9 rounded-lg bg-white border-slate-200 shadow-sm hover:bg-slate-50 active:scale-95 transition-transform">
+                  <Filter className="w-3.5 h-3.5 text-slate-500" />
                 </Button>
               </div>
             </div>
 
             {/* Map Card */}
-            <Card className="google-card h-[450px] border-none relative overflow-hidden group shadow-xl rounded-[2rem] bg-slate-200">
+            <Card className="google-card h-[400px] border-none relative overflow-hidden group shadow-xl rounded-[2rem] bg-slate-200">
               <div 
                 className="absolute inset-0 bg-cover bg-center transition-transform duration-1000 group-hover:scale-105"
                 style={{ backgroundImage: `url('https://images.unsplash.com/photo-1596402184320-417d7178b2cd?q=80&w=2070&auto=format&fit=crop')` }}
                 data-ai-hint="Bangalore cityscape"
               />
-              <div className="absolute inset-0 bg-white/10 pointer-events-none backdrop-blur-[1px]" />
+              <div className="absolute inset-0 bg-white/5 pointer-events-none backdrop-blur-[0.5px]" />
               
               {/* Markers */}
               {NEARBY_CENTERS.map((center) => (
@@ -113,10 +131,10 @@ export default function CitizenDashboard() {
                 >
                   <div 
                     onClick={() => setSelectedCenter(center)}
-                    className={`w-9 h-9 ${center.color} rounded-full border-[2.5px] border-white shadow-xl flex items-center justify-center text-white cursor-pointer hover:scale-110 transition-transform group/marker animate-in zoom-in duration-300`}
+                    className={`w-8 h-8 ${center.color} rounded-full border-[2px] border-white shadow-xl flex items-center justify-center text-white cursor-pointer hover:scale-110 transition-transform group/marker animate-in zoom-in duration-300`}
                   >
-                    <center.icon className="w-3.5 h-3.5" />
-                    <div className="absolute -bottom-7 bg-white text-slate-900 px-2 py-0.5 rounded-full text-[8px] font-black shadow-lg opacity-0 group-hover/marker:opacity-100 transition-opacity whitespace-nowrap border border-slate-100">
+                    <center.icon className="w-3 h-3" />
+                    <div className="absolute -bottom-7 bg-white text-slate-900 px-2 py-0.5 rounded-full text-[7px] font-black shadow-lg opacity-0 group-hover/marker:opacity-100 transition-opacity whitespace-nowrap border border-slate-100">
                       {center.wait} wait
                     </div>
                   </div>
@@ -124,28 +142,31 @@ export default function CitizenDashboard() {
               ))}
 
               <div className="absolute bottom-4 left-4 right-4">
-                <Card className="glass p-4 flex flex-col md:flex-row justify-between items-center gap-4 shadow-2xl rounded-[1.5rem] border-white/50 border animate-in slide-in-from-bottom-6 duration-500">
+                <Card className="glass p-3 flex flex-col md:flex-row justify-between items-center gap-3 shadow-2xl rounded-[1.25rem] border-white/50 border animate-in slide-in-from-bottom-6 duration-500">
                   <div className="flex items-center gap-3">
-                    <div className={`p-2.5 ${selectedCenter.color} rounded-xl text-white shadow-lg shrink-0`}>
-                      <selectedCenter.icon className="w-5 h-5" />
+                    <div className={`p-2 ${selectedCenter.color} rounded-lg text-white shadow-lg shrink-0`}>
+                      <selectedCenter.icon className="w-4 h-4" />
                     </div>
                     <div>
-                      <h3 className="font-black text-slate-900 text-base tracking-tight leading-none truncate max-w-[150px] sm:max-w-none">{selectedCenter.name}</h3>
+                      <h3 className="font-black text-slate-900 text-sm tracking-tight leading-none truncate max-w-[120px] sm:max-w-none">{selectedCenter.name}</h3>
                       <div className="flex items-center gap-2 mt-1">
-                        <Badge variant="secondary" className="bg-slate-100 text-slate-500 font-black px-1.5 py-0 rounded-md border-none text-[8px]">{selectedCenter.type}</Badge>
-                        <p className="text-[10px] text-slate-500 font-bold flex items-center gap-1">
-                          <Star className="w-3 h-3 text-google-yellow fill-google-yellow" />
+                        <Badge variant="secondary" className="bg-slate-100 text-slate-500 font-black px-1.5 py-0 rounded-md border-none text-[7px]">{selectedCenter.type}</Badge>
+                        <p className="text-[9px] text-slate-500 font-bold flex items-center gap-1">
+                          <Star className="w-2.5 h-2.5 text-google-yellow fill-google-yellow" />
                           {selectedCenter.rating}
                         </p>
                       </div>
                     </div>
                   </div>
                   <div className="flex gap-2 w-full md:w-auto">
-                    <Button variant="outline" className="flex-1 md:flex-none h-10 rounded-lg border-slate-200 font-black text-slate-600 bg-white hover:bg-slate-50 active:scale-95 transition-all text-[10px] px-3">
-                      <Navigation className="w-3.5 h-3.5 mr-1 text-primary" /> Directions
+                    <Button variant="outline" className="flex-1 md:flex-none h-9 rounded-lg border-slate-200 font-black text-slate-600 bg-white hover:bg-slate-50 active:scale-95 transition-all text-[9px] px-3">
+                      <Navigation className="w-3 h-3 mr-1 text-primary" /> Directions
                     </Button>
-                    <Button className="flex-[2] md:flex-none bg-primary hover:bg-primary/90 text-white font-black px-5 h-10 rounded-lg shadow-lg shadow-primary/30 text-[11px] active:scale-95 transition-all">
-                      Join Queue
+                    <Button 
+                      className="flex-[1.5] md:flex-none bg-primary hover:bg-primary/90 text-white font-black px-4 h-9 rounded-lg shadow-lg shadow-primary/30 text-[10px] active:scale-95 transition-all"
+                      onClick={handleJoinQueue}
+                    >
+                      {t('joinQueue')}
                     </Button>
                   </div>
                 </Card>
@@ -159,38 +180,38 @@ export default function CitizenDashboard() {
         </div>
 
         {/* AI Features */}
-        <section id="planner" className="space-y-6 scroll-mt-24">
-           <h2 className="text-2xl font-black text-slate-900 tracking-tight">AI Ecosystem</h2>
+        <section id="planner" className="space-y-4 scroll-mt-24">
+           <h2 className="text-xl font-black text-slate-900 tracking-tight">{t('smartPlanner')}</h2>
            <SmartPlanner />
         </section>
 
         {/* History */}
-        <section id="tokens" className="space-y-6 scroll-mt-24">
+        <section id="tokens" className="space-y-4 scroll-mt-24">
           <div className="flex justify-between items-end">
             <div>
-              <h2 className="text-2xl font-black text-slate-900 tracking-tight">Booking History</h2>
-              <p className="text-slate-500 font-bold mt-1 text-xs">Records of your previous visits and digital receipts.</p>
+              <h2 className="text-xl font-black text-slate-900 tracking-tight">Booking History</h2>
+              <p className="text-slate-500 font-bold mt-1 text-[10px]">Records of your previous visits and digital receipts.</p>
             </div>
-            <Button variant="link" className="font-black text-primary text-xs active:scale-95 transition-transform">View Activity</Button>
+            <Button variant="link" className="font-black text-primary text-[10px] active:scale-95 transition-transform">View Activity</Button>
           </div>
           
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {[
               { center: "Cauvery Bhavan", date: "Oct 12, 2024", service: "Aadhaar Update", status: "Done", color: "bg-accent/10 text-accent" },
               { center: "SBI MG Road", date: "Sep 28, 2024", service: "KYC Verification", status: "Done", color: "bg-accent/10 text-accent" },
               { center: "Victoria Hospital", date: "Sep 05, 2024", service: "OPD Visit", status: "Cancelled", color: "bg-destructive/10 text-destructive" }
             ].map((item, i) => (
-              <Card key={i} className="p-5 google-card border-none shadow-md rounded-[1.5rem] hover:shadow-lg transition-all duration-300">
-                <div className="flex justify-between items-start mb-4">
+              <Card key={i} className="p-4 google-card border-none shadow-md rounded-[1.25rem] hover:shadow-lg transition-all duration-300">
+                <div className="flex justify-between items-start mb-3">
                   <div>
-                    <h4 className="font-black text-slate-800 text-base">{item.center}</h4>
-                    <p className="text-[9px] uppercase font-black text-slate-400 tracking-[0.1em] mt-1">{item.service}</p>
+                    <h4 className="font-black text-slate-800 text-sm">{item.center}</h4>
+                    <p className="text-[8px] uppercase font-black text-slate-400 tracking-[0.1em] mt-1">{item.service}</p>
                   </div>
-                  <Badge className={`${item.color} border-none font-black px-2 py-1 rounded-md text-[8px]`}>{item.status}</Badge>
+                  <Badge className={`${item.color} border-none font-black px-2 py-0.5 rounded-md text-[7px]`}>{item.status}</Badge>
                 </div>
-                <div className="flex justify-between items-center text-[10px]">
+                <div className="flex justify-between items-center text-[9px]">
                   <span className="font-black text-slate-500">{item.date}</span>
-                  <span className="font-black text-slate-300 text-[8px]">TOKEN: #BLR-00{i+1}</span>
+                  <span className="font-black text-slate-300 text-[7px]">TOKEN: #BLR-00{i+1}</span>
                 </div>
               </Card>
             ))}

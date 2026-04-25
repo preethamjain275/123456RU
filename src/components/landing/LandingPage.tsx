@@ -8,9 +8,12 @@ import { LogIn, MapPin, Ticket, Clock, CheckCircle2, Sparkles, Menu, ShieldCheck
 import Link from 'next/link'
 import { Footer } from '@/components/layout/Footer'
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet'
+import { useLanguage } from '@/components/providers/LanguageProvider'
+import { LanguageSwitcher } from '@/components/layout/LanguageSwitcher'
 
 export function LandingPage() {
   const [mounted, setMounted] = useState(false)
+  const { t } = useLanguage()
 
   useEffect(() => {
     setMounted(true)
@@ -21,20 +24,20 @@ export function LandingPage() {
   const NavItems = () => (
     <>
       <Link href="/" className="hover:text-primary transition-colors">Home</Link>
-      <Link href="/dashboard/citizen" className="hover:text-primary transition-colors">Find Centers</Link>
-      <Link href="/dashboard/admin" className="text-slate-400 hover:text-primary transition-colors">Staff Dashboard</Link>
+      <Link href="/dashboard/citizen" className="hover:text-primary transition-colors">{t('findCenters')}</Link>
+      <Link href="/dashboard/admin" className="text-slate-400 hover:text-primary transition-colors">{t('staffDashboard')}</Link>
     </>
   )
 
   const Logo = () => (
     <div className="flex items-center gap-3">
       <div className="flex gap-1">
-         <div className="w-2 h-7 bg-primary rounded-full" />
-         <div className="w-2 h-7 bg-destructive rounded-full" />
-         <div className="w-2 h-7 bg-google-yellow rounded-full" />
-         <div className="w-2 h-7 bg-accent rounded-full" />
+         <div className="w-1.5 h-6 bg-primary rounded-full" />
+         <div className="w-1.5 h-6 bg-destructive rounded-full" />
+         <div className="w-1.5 h-6 bg-google-yellow rounded-full" />
+         <div className="w-1.5 h-6 bg-accent rounded-full" />
       </div>
-      <span className="text-slate-900 text-2xl font-black tracking-tighter ml-1">QueueSmart</span>
+      <span className="text-slate-900 text-xl font-black tracking-tighter ml-1">QueueSmart</span>
     </div>
   )
 
@@ -45,7 +48,7 @@ export function LandingPage() {
         {/* Background Elements */}
         <div className="absolute inset-0 z-0">
           <div 
-            className="absolute inset-0 bg-cover bg-center opacity-10 scale-105 pointer-events-none"
+            className="absolute inset-0 bg-cover bg-center opacity-5 scale-105 pointer-events-none"
             style={{ backgroundImage: `url('https://images.unsplash.com/photo-1677442136019-21780ecad995?q=80&w=2070&auto=format&fit=crop')` }}
             data-ai-hint="Artificial Intelligence"
           />
@@ -59,11 +62,13 @@ export function LandingPage() {
           <div className="container mx-auto flex justify-between items-center max-w-[1400px]">
             <Logo />
             
-            <div className="hidden md:flex items-center gap-8 text-slate-600 text-xs font-black">
+            <div className="hidden md:flex items-center gap-8 text-slate-600 text-[11px] font-black">
               <NavItems />
+              <LanguageSwitcher />
             </div>
 
-            <div className="md:hidden">
+            <div className="md:hidden flex items-center gap-4">
+              <LanguageSwitcher />
               <Sheet>
                 <SheetTrigger asChild>
                   <Button variant="ghost" size="icon" className="h-10 w-10 rounded-xl bg-slate-50 border border-slate-100 shadow-sm">
@@ -74,7 +79,7 @@ export function LandingPage() {
                   <div className="flex flex-col gap-6 mt-12 text-xl font-black text-slate-800">
                     <NavItems />
                     <Button className="mt-4 bg-primary text-white h-14 rounded-xl font-black" asChild>
-                      <Link href="/dashboard/citizen">Get Started</Link>
+                      <Link href="/dashboard/citizen">{t('getToken')}</Link>
                     </Button>
                   </div>
                 </SheetContent>
@@ -91,24 +96,24 @@ export function LandingPage() {
               AI-First Queue Intelligence
             </div>
             
-            <h1 className="text-4xl md:text-6xl font-black tracking-tighter leading-[1] text-slate-900">
-              Not Just a Queue.<br />
-              A <span className="text-primary">Smarter</span> Way.<br />
-              To <span className="text-accent">Serve.</span>
+            <h1 className="text-4xl md:text-5xl font-black tracking-tighter leading-tight text-slate-900">
+              {t('heroTitle')}
             </h1>
 
-            <p className="text-base md:text-lg font-bold text-slate-500 max-w-2xl mx-auto leading-relaxed">
-              QueueSmart reimagines public services with Gemini AI-driven document pre-checks and real-time wait prediction. Built for <span className="text-primary font-black">Namma Bengaluru.</span>
+            <p className="text-sm md:text-base font-bold text-slate-500 max-w-2xl mx-auto leading-relaxed">
+              {t('heroSubtitle')}
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4 justify-center pt-6">
-              <Button size="lg" className="bg-primary hover:bg-primary/90 text-white font-black px-8 h-16 text-lg rounded-2xl shadow-xl shadow-primary/20 transition-all hover:scale-105" asChild>
+              <Button size="lg" className="bg-primary hover:bg-primary/90 text-white font-black px-8 h-14 text-sm rounded-2xl shadow-xl shadow-primary/20 transition-all hover:scale-105" asChild>
                 <Link href="/dashboard/citizen">
-                  <Zap className="w-5 h-5 mr-2 fill-white" /> Get Your Token
+                  <Zap className="w-4 h-4 mr-2 fill-white" /> {t('getToken')}
                 </Link>
               </Button>
-              <Button size="lg" variant="outline" className="border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-black px-8 h-16 text-lg rounded-2xl shadow-sm transition-all hover:scale-105">
-                AI Features
+              <Button size="lg" variant="outline" className="border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-black px-8 h-14 text-sm rounded-2xl shadow-sm transition-all hover:scale-105" asChild>
+                <Link href="/dashboard/citizen#planner">
+                  {t('howItWorks')}
+                </Link>
               </Button>
             </div>
           </div>
@@ -121,8 +126,8 @@ export function LandingPage() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
             <div className="space-y-10">
               <div>
-                <h2 className="text-3xl md:text-4xl font-black text-slate-900 tracking-tighter leading-tight">What makes us <span className="text-primary">Unique?</span></h2>
-                <p className="text-slate-500 font-bold text-lg mt-3">We solve the "Last-Mile" frustration of public services with Gemini AI.</p>
+                <h2 className="text-3xl font-black text-slate-900 tracking-tighter leading-tight">What makes us <span className="text-primary">Unique?</span></h2>
+                <p className="text-slate-500 font-bold text-base mt-3">We solve the "Last-Mile" frustration of public services with Gemini AI.</p>
               </div>
 
               <div className="space-y-6">
@@ -150,34 +155,36 @@ export function LandingPage() {
                   }
                 ].map((item, i) => (
                   <div key={i} className="flex gap-5 group">
-                    <div className={`w-14 h-14 shrink-0 ${item.bg} ${item.color} rounded-2xl flex items-center justify-center transition-all group-hover:scale-110`}>
-                      <item.icon className="w-7 h-7" />
+                    <div className={`w-12 h-12 shrink-0 ${item.bg} ${item.color} rounded-2xl flex items-center justify-center transition-all group-hover:scale-110`}>
+                      <item.icon className="w-6 h-6" />
                     </div>
                     <div>
-                      <h4 className="text-xl font-black text-slate-900 mb-1">{item.title}</h4>
-                      <p className="text-sm text-slate-500 font-bold leading-relaxed">{item.desc}</p>
+                      <h4 className="text-lg font-black text-slate-900 mb-1">{item.title}</h4>
+                      <p className="text-xs text-slate-500 font-bold leading-relaxed">{item.desc}</p>
                     </div>
                   </div>
                 ))}
               </div>
             </div>
 
-            <Card className="relative h-[500px] border-none rounded-[3rem] overflow-hidden shadow-2xl">
+            <Card className="relative h-[450px] border-none rounded-[3rem] overflow-hidden shadow-2xl">
                <div 
                  className="absolute inset-0 bg-cover bg-center"
                  style={{ backgroundImage: `url('https://images.unsplash.com/photo-1573164713988-8665fc963095?q=80&w=2069&auto=format&fit=crop')` }}
                  data-ai-hint="Smart City"
                />
                <div className="absolute inset-0 bg-primary/20 backdrop-blur-[2px]" />
-               <div className="absolute bottom-6 left-6 right-6 bg-white/90 backdrop-blur-xl p-8 rounded-[2rem] border border-white/50 shadow-2xl">
+               <div className="absolute bottom-6 left-6 right-6 bg-white/90 backdrop-blur-xl p-6 rounded-[2rem] border border-white/50 shadow-2xl">
                  <div className="flex items-center gap-3 mb-3">
                    <div className="w-10 h-10 bg-accent rounded-xl flex items-center justify-center text-white">
                      <BrainCircuit className="w-5 h-5" />
                    </div>
-                   <h3 className="text-xl font-black">AI Live Prediction</h3>
+                   <h3 className="text-lg font-black">AI Live Prediction</h3>
                  </div>
-                 <p className="text-sm text-slate-600 font-bold">"Wait time at MG Road Branch has increased. I suggest moving your slot to Indiranagar Branch (4km away) for instant service."</p>
-                 <Button className="w-full mt-5 h-12 bg-primary text-white rounded-xl font-black shadow-lg shadow-primary/20">Accept Suggestion</Button>
+                 <p className="text-xs text-slate-600 font-bold">"Wait time at MG Road Branch has increased. I suggest moving your slot to Indiranagar Branch (4km away) for instant service."</p>
+                 <Button className="w-full mt-5 h-11 bg-primary text-white rounded-xl font-black shadow-lg shadow-primary/20 text-xs active:scale-95 transition-transform" asChild>
+                   <Link href="/dashboard/citizen">Accept Suggestion</Link>
+                 </Button>
                </div>
             </Card>
           </div>
