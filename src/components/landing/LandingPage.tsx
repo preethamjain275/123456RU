@@ -26,9 +26,9 @@ export function LandingPage() {
           <div 
             className="absolute inset-0 bg-cover bg-center opacity-10 scale-105"
             style={{ backgroundImage: `url('https://images.unsplash.com/photo-1596402184320-417d7178b2cd?q=80&w=2070&auto=format&fit=crop')` }}
-            data-ai-hint="Bangalore city"
+            data-ai-hint="Bangalore cityscape"
           />
-          <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-accent/5 to-white" />
+          <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-accent/5 to-white" />
           
           {/* Decorative Blobs */}
           <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-primary/10 blur-[120px] rounded-full" />
@@ -64,15 +64,15 @@ export function LandingPage() {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 py-8 border-y border-slate-200/60 my-8">
               <div className="space-y-1">
                 <div className="text-4xl font-black text-primary">20k+</div>
-                <div className="text-[10px] text-slate-400 uppercase tracking-widest font-bold">Tokens Issued</div>
+                <div className="text-[10px] text-slate-500 uppercase tracking-widest font-bold">Tokens Issued</div>
               </div>
               <div className="space-y-1">
                 <div className="text-4xl font-black text-accent">500+</div>
-                <div className="text-[10px] text-slate-400 uppercase tracking-widest font-bold">Centers</div>
+                <div className="text-[10px] text-slate-500 uppercase tracking-widest font-bold">Centers</div>
               </div>
               <div className="space-y-1">
                 <div className="text-4xl font-black text-primary">2 hrs</div>
-                <div className="text-[10px] text-slate-400 uppercase tracking-widest font-bold">Time Saved</div>
+                <div className="text-[10px] text-slate-500 uppercase tracking-widest font-bold">Time Saved</div>
               </div>
             </div>
 
@@ -82,7 +82,7 @@ export function LandingPage() {
                   <LogIn className="w-5 h-5 mr-2" /> Citizen Login
                 </Link>
               </Button>
-              <Button size="lg" variant="outline" className="border-slate-200 hover:bg-slate-50 text-slate-700 font-bold px-10 h-14 text-lg">
+              <Button size="lg" variant="outline" className="border-slate-300 hover:bg-slate-50 text-slate-700 font-bold px-10 h-14 text-lg">
                 How it works
               </Button>
             </div>
