@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState } from 'react'
+import { useState, useMemo } from 'react'
 import { AIChatbot } from '@/components/citizen/AIChatbot'
 import { QueueTracker } from '@/components/citizen/QueueTracker'
 import { SmartPlanner } from '@/components/citizen/SmartPlanner'
@@ -24,7 +24,28 @@ const NEARBY_CENTERS = [
 
 export default function CitizenDashboard() {
   const [selectedCenter, setSelectedCenter] = useState(NEARBY_CENTERS[0])
+  const [searchQuery, setSearchQuery] = useState('')
   const { t } = useLanguage()
+
+  const filteredCenters = useMemo(() => {
+    return NEARBY_CENTERS.filter(center => 
+      center.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      center.type.toLowerCase().includes(searchQuery.toLowerCase())
+    )
+  }, [searchQuery])
+
+  // Automatically select the first result if searching narrows it down significantly
+  const handleSearch = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const value = e.target.value
+    setSearchQuery(value)
+    const results = NEARBY_CENTERS.filter(c => 
+      c.name.toLowerCase().includes(value.toLowerCase()) || 
+      c.type.toLowerCase().includes(value.toLowerCase())
+    )
+    if (results.length === 1 && results[0].id !== selectedCenter.id) {
+      setSelectedCenter(results[0])
+    }
+  }
 
   const handleJoinQueue = () => {
     toast({
@@ -106,9 +127,14 @@ export default function CitizenDashboard() {
               <div className="flex gap-2 w-full sm:w-auto">
                 <div className="relative flex-1 sm:w-48">
                   <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3 h-3 text-slate-400" />
-                  <Input className="pl-8 h-9 rounded-lg bg-white border-slate-200 focus:ring-primary shadow-sm font-bold text-[10px]" placeholder="Area or service name..." />
+                  <Input 
+                    className="pl-8 h-9 rounded-lg bg-white border-slate-200 focus:ring-primary shadow-sm font-bold text-[10px]" 
+                    placeholder="Search center or service..." 
+                    value={searchQuery}
+                    onChange={handleSearch}
+                  />
                 </div>
-                <Button variant="outline" size="icon" className="h-9 w-9 rounded-lg bg-white border-slate-200 shadow-sm hover:bg-slate-50 active:scale-95 transition-transform">
+                <Button variant="outline" size="icon" className="h-9 w-9 rounded-lg bg-white border-slate-200 shadow-sm hover:bg-slate-50 active:scale-95 transition-transform" onClick={() => setSearchQuery('')}>
                   <Filter className="w-3.5 h-3.5 text-slate-500" />
                 </Button>
               </div>
@@ -124,14 +150,14 @@ export default function CitizenDashboard() {
               <div className="absolute inset-0 bg-white/5 pointer-events-none backdrop-blur-[0.5px]" />
               
               {/* Markers */}
-              {NEARBY_CENTERS.map((center) => (
+              {filteredCenters.map((center) => (
                 <div 
                   key={center.id}
                   className={`absolute ${center.coords} transition-all duration-300 z-20`}
                 >
                   <div 
                     onClick={() => setSelectedCenter(center)}
-                    className={`w-8 h-8 ${center.color} rounded-full border-[2px] border-white shadow-xl flex items-center justify-center text-white cursor-pointer hover:scale-110 transition-transform group/marker animate-in zoom-in duration-300`}
+                    className={`w-8 h-8 ${center.color} rounded-full border-[2px] border-white shadow-xl flex items-center justify-center text-white cursor-pointer hover:scale-110 transition-transform group/marker animate-in zoom-in duration-300 ${selectedCenter.id === center.id ? 'scale-125 ring-4 ring-white/50' : ''}`}
                   >
                     <center.icon className="w-3 h-3" />
                     <div className="absolute -bottom-7 bg-white text-slate-900 px-2 py-0.5 rounded-full text-[7px] font-black shadow-lg opacity-0 group-hover/marker:opacity-100 transition-opacity whitespace-nowrap border border-slate-100">
