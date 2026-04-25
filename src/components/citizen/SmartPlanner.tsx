@@ -68,7 +68,11 @@ export function SmartPlanner() {
             <Input type="date" className="h-12 rounded-2xl border-slate-200" value={date} onChange={(e) => setDate(e.target.value)} />
           </div>
           <div className="flex items-end">
-            <Button className="w-full h-12 bg-primary hover:bg-primary/90 text-white font-black rounded-2xl shadow-lg shadow-primary/20" onClick={handlePlan} disabled={isLoading || !center || !date}>
+            <Button 
+              className="w-full h-12 bg-primary hover:bg-primary/90 text-white font-black rounded-2xl shadow-lg shadow-primary/20 active:scale-95 transition-all" 
+              onClick={handlePlan} 
+              disabled={isLoading || !center || !date}
+            >
               {isLoading ? <Loader2 className="w-5 h-5 animate-spin" /> : "Plan My Visit"}
             </Button>
           </div>
@@ -108,7 +112,7 @@ export function SmartPlanner() {
               </div>
               <ul className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {result.documentsNeeded.map((doc, idx) => (
-                  <li key={idx} className="flex items-center gap-4 text-sm font-bold text-slate-700 bg-white p-4 rounded-2xl border border-slate-100 shadow-sm">
+                  <li key={idx} className="flex items-center gap-4 text-sm font-bold text-slate-700 bg-white p-4 rounded-2xl border border-slate-100 shadow-sm animate-in slide-in-from-left duration-300" style={{ animationDelay: `${idx * 100}ms` }}>
                     <div className="w-3 h-3 rounded-full bg-primary" />
                     {doc}
                   </li>

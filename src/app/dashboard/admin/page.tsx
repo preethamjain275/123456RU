@@ -7,22 +7,27 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { Table, TableHeader, TableBody, TableHead, TableRow, TableCell } from '@/components/ui/table'
-import { Play, SkipForward, UserPlus, Settings, LayoutDashboard, History, LogOut, CheckCircle2 } from 'lucide-react'
+import { Play, SkipForward, UserPlus, Settings, LayoutDashboard, History, LogOut, CheckCircle2, RefreshCw } from 'lucide-react'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { toast } from '@/hooks/use-toast'
 
 export default function AdminDashboard() {
   const [nowServing, setNowServing] = useState("038")
   const [waitingCount, setWaitingCount] = useState(24)
+  const [isCalling, setIsCalling] = useState(false)
 
   const handleCallNext = () => {
-    const nextToken = (parseInt(nowServing) + 1).toString().padStart(3, '0')
-    setNowServing(nextToken)
-    setWaitingCount(prev => Math.max(0, prev - 1))
-    toast({
-      title: "Success",
-      description: `Calling Token #${nextToken} to Counter 04`,
-    })
+    setIsCalling(true)
+    setTimeout(() => {
+      const nextToken = (parseInt(nowServing) + 1).toString().padStart(3, '0')
+      setNowServing(nextToken)
+      setWaitingCount(prev => Math.max(0, prev - 1))
+      setIsCalling(false)
+      toast({
+        title: "Success",
+        description: `Calling Token #${nextToken} to Counter 04`,
+      })
+    }, 600) // Simulated snappy transition
   }
 
   const handleNoShow = () => {
@@ -59,7 +64,7 @@ export default function AdminDashboard() {
               <Button 
                 key={i} 
                 variant="ghost" 
-                className={`w-full justify-start font-black py-7 rounded-2xl transition-all ${i === 0 ? 'bg-slate-100 text-slate-900' : 'text-slate-500 hover:bg-slate-50'}`}
+                className={`w-full justify-start font-black py-7 rounded-2xl transition-all active:scale-95 ${i === 0 ? 'bg-slate-100 text-slate-900' : 'text-slate-500 hover:bg-slate-50'}`}
               >
                 <div className={`p-2 rounded-xl ${item.bg} ${item.color} mr-3`}>
                   <item.icon className="w-5 h-5" />
@@ -75,7 +80,7 @@ export default function AdminDashboard() {
               <p className="text-sm font-black text-slate-800">Victoria Hospital</p>
               <p className="text-xs text-slate-500 font-bold">Counter 04 • Bengaluru</p>
             </div>
-            <Button variant="ghost" className="w-full justify-start text-destructive hover:text-destructive hover:bg-destructive/5 font-black h-14 rounded-2xl">
+            <Button variant="ghost" className="w-full justify-start text-destructive hover:text-destructive hover:bg-destructive/5 font-black h-14 rounded-2xl active:scale-95 transition-all">
               <LogOut className="w-5 h-5 mr-3" /> Sign Out
             </Button>
           </div>
@@ -90,8 +95,8 @@ export default function AdminDashboard() {
               </div>
               
               <TabsList className="bg-white border border-slate-200 h-16 p-1.5 rounded-[1.5rem] shadow-sm">
-                <TabsTrigger value="live" className="rounded-xl px-10 font-black h-full data-[state=active]:bg-primary data-[state=active]:text-white">Operations</TabsTrigger>
-                <TabsTrigger value="analytics" className="rounded-xl px-10 font-black h-full data-[state=active]:bg-primary data-[state=active]:text-white">Analytics</TabsTrigger>
+                <TabsTrigger value="live" className="rounded-xl px-10 font-black h-full data-[state=active]:bg-primary data-[state=active]:text-white transition-all">Operations</TabsTrigger>
+                <TabsTrigger value="analytics" className="rounded-xl px-10 font-black h-full data-[state=active]:bg-primary data-[state=active]:text-white transition-all">Analytics</TabsTrigger>
               </TabsList>
             </div>
 
@@ -107,7 +112,7 @@ export default function AdminDashboard() {
                         Counter 04 Active
                       </div>
                       <h3 className="text-sm font-black uppercase tracking-[0.2em] text-white/60">Now Serving</h3>
-                      <div className="text-[140px] font-black leading-none py-8 drop-shadow-[0_10px_10px_rgba(0,0,0,0.2)]">#{nowServing}</div>
+                      <div className={`text-[140px] font-black leading-none py-8 drop-shadow-[0_10px_10px_rgba(0,0,0,0.2)] transition-all ${isCalling ? 'scale-90 opacity-50 blur-sm' : 'scale-100 opacity-100'}`}>#{nowServing}</div>
                       
                       <div className="bg-white/10 backdrop-blur-md rounded-3xl p-6 flex items-center gap-4 border border-white/10">
                          <div className="w-14 h-14 rounded-2xl bg-white/20 flex items-center justify-center font-black text-xl">AS</div>
@@ -120,10 +125,15 @@ export default function AdminDashboard() {
                     </div>
 
                     <div className="grid grid-cols-2 gap-4">
-                      <Button size="lg" onClick={handleCallNext} className="h-24 bg-white text-primary hover:bg-white/90 text-2xl font-black rounded-3xl shadow-2xl transition-all active:scale-95">
-                        <Play className="w-7 h-7 mr-2 fill-primary" /> CALL NEXT
+                      <Button 
+                        size="lg" 
+                        onClick={handleCallNext} 
+                        disabled={isCalling}
+                        className="h-24 bg-white text-primary hover:bg-white/90 text-2xl font-black rounded-3xl shadow-2xl transition-all active:scale-95 disabled:opacity-50"
+                      >
+                        {isCalling ? <RefreshCw className="w-8 h-8 animate-spin" /> : <><Play className="w-7 h-7 mr-2 fill-primary" /> CALL NEXT</>}
                       </Button>
-                      <Button size="lg" variant="outline" onClick={handleNoShow} className="h-24 border-white/30 hover:bg-white/10 text-xl font-black rounded-3xl text-white">
+                      <Button size="lg" variant="outline" onClick={handleNoShow} className="h-24 border-white/30 hover:bg-white/10 text-xl font-black rounded-3xl text-white active:scale-95 transition-all">
                         <SkipForward className="w-6 h-6 mr-2" /> NO SHOW
                       </Button>
                     </div>
@@ -167,7 +177,7 @@ export default function AdminDashboard() {
                       </TableBody>
                     </Table>
                     <div className="p-8 text-center bg-slate-50/30">
-                       <Button variant="link" className="font-black text-primary text-sm">View all 24 tokens</Button>
+                       <Button variant="link" className="font-black text-primary text-sm active:scale-95 transition-transform">View all 24 tokens</Button>
                     </div>
                   </CardContent>
                 </Card>

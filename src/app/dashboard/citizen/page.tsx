@@ -1,17 +1,27 @@
 
 'use client';
 
+import { useState } from 'react'
 import { AIChatbot } from '@/components/citizen/AIChatbot'
 import { QueueTracker } from '@/components/citizen/QueueTracker'
 import { SmartPlanner } from '@/components/citizen/SmartPlanner'
 import { Card, CardContent } from '@/components/ui/card'
-import { MapPin, Search, Filter, Bell, User, Star } from 'lucide-react'
+import { MapPin, Search, Filter, Bell, User, Star, Hospital, Building2, CreditCard, Zap, Navigation } from 'lucide-react'
 import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
 import { Footer } from '@/components/layout/Footer'
 import { Badge } from '@/components/ui/badge'
 
+const NEARBY_CENTERS = [
+  { id: 1, name: "Victoria Hospital", type: "Hospital", wait: "24m", rating: "4.2", color: "bg-destructive", icon: Hospital, coords: "top-[30%] left-[40%]" },
+  { id: 2, name: "SBI MG Road", type: "Bank", wait: "12m", rating: "4.5", color: "bg-primary", icon: Building2, coords: "top-[65%] right-[30%]" },
+  { id: 3, name: "Aadhaar Seva Kendra", type: "Identity", wait: "45m", rating: "3.9", color: "bg-google-yellow", icon: User, coords: "top-[50%] left-[55%]" },
+  { id: 4, name: "Cauvery Bhavan", type: "Utilities", wait: "8m", rating: "4.1", color: "bg-accent", icon: Zap, coords: "top-[40%] right-[45%]" }
+]
+
 export default function CitizenDashboard() {
+  const [selectedCenter, setSelectedCenter] = useState(NEARBY_CENTERS[0])
+
   return (
     <div className="min-h-screen bg-slate-50">
       {/* Header */}
@@ -28,7 +38,7 @@ export default function CitizenDashboard() {
           </div>
           
           <div className="flex items-center gap-8">
-            <Button variant="ghost" size="icon" className="relative text-slate-400 hover:text-primary transition-all">
+            <Button variant="ghost" size="icon" className="relative text-slate-400 hover:text-primary transition-all active:scale-95">
               <Bell className="w-6 h-6" />
               <span className="absolute top-2 right-2 w-3 h-3 bg-destructive rounded-full border-2 border-white" />
             </Button>
@@ -57,43 +67,71 @@ export default function CitizenDashboard() {
                   </div>
                   Namma Bengaluru Map
                 </h2>
-                <p className="text-slate-500 font-bold mt-2">Find live status of public service centers near you.</p>
+                <p className="text-slate-500 font-bold mt-2">Find live status of hospitals, banks & more.</p>
               </div>
               <div className="flex gap-3 w-full sm:w-auto">
                 <div className="relative flex-1 sm:w-80">
                   <Search className="absolute left-5 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" />
                   <Input className="pl-14 h-14 rounded-2xl bg-white border-slate-200 focus:ring-primary shadow-sm font-bold" placeholder="Area or service name..." />
                 </div>
-                <Button variant="outline" size="icon" className="h-14 w-14 rounded-2xl bg-white border-slate-200 shadow-sm hover:bg-slate-50">
+                <Button variant="outline" size="icon" className="h-14 w-14 rounded-2xl bg-white border-slate-200 shadow-sm hover:bg-slate-50 active:scale-95 transition-transform">
                   <Filter className="w-6 h-6 text-slate-500" />
                 </Button>
               </div>
             </div>
 
             {/* Map Placeholder */}
-            <Card className="google-card h-[550px] border-none relative overflow-hidden group shadow-2xl rounded-[3rem]">
+            <Card className="google-card h-[600px] border-none relative overflow-hidden group shadow-2xl rounded-[3rem] bg-slate-200">
               <div 
                 className="absolute inset-0 bg-cover bg-center transition-transform duration-1000 group-hover:scale-105"
                 style={{ backgroundImage: `url('https://images.unsplash.com/photo-1596402184320-417d7178b2cd?q=80&w=2070&auto=format&fit=crop')` }}
+                data-ai-hint="Bangalore map"
               />
-              <div className="absolute inset-0 bg-white/5 pointer-events-none" />
+              <div className="absolute inset-0 bg-white/10 pointer-events-none backdrop-blur-[1px]" />
               
-              {/* Rainbow Markers */}
-              <div className="absolute top-[30%] left-[40%] w-12 h-12 bg-primary rounded-full border-4 border-white shadow-2xl animate-bounce flex items-center justify-center text-xs font-black text-white cursor-pointer hover:scale-110 transition-transform">05</div>
-              <div className="absolute top-[65%] right-[30%] w-12 h-12 bg-accent rounded-full border-4 border-white shadow-2xl animate-bounce [animation-delay:-0.5s] flex items-center justify-center text-xs font-black text-white cursor-pointer hover:scale-110 transition-transform">22</div>
-              <div className="absolute top-[50%] left-[55%] w-12 h-12 bg-destructive rounded-full border-4 border-white shadow-2xl animate-bounce [animation-delay:-0.8s] flex items-center justify-center text-xs font-black text-white cursor-pointer hover:scale-110 transition-transform">45</div>
-              <div className="absolute top-[40%] right-[45%] w-12 h-12 bg-google-yellow rounded-full border-4 border-white shadow-2xl animate-bounce [animation-delay:-1.2s] flex items-center justify-center text-xs font-black text-white cursor-pointer hover:scale-110 transition-transform">12</div>
+              {/* Interactive Markers */}
+              {NEARBY_CENTERS.map((center) => (
+                <div 
+                  key={center.id}
+                  className={`absolute ${center.coords} transition-all duration-300 z-20`}
+                >
+                  <div 
+                    onClick={() => setSelectedCenter(center)}
+                    className={`w-12 h-12 ${center.color} rounded-full border-4 border-white shadow-2xl flex items-center justify-center text-white cursor-pointer hover:scale-125 transition-transform group/marker animate-in zoom-in duration-300`}
+                  >
+                    <center.icon className="w-5 h-5" />
+                    <div className="absolute -bottom-10 bg-white text-slate-900 px-3 py-1 rounded-full text-[10px] font-black shadow-lg opacity-0 group-hover/marker:opacity-100 transition-opacity whitespace-nowrap">
+                      {center.wait} wait
+                    </div>
+                  </div>
+                </div>
+              ))}
 
               <div className="absolute bottom-10 left-10 right-10">
-                <Card className="glass p-8 flex justify-between items-center shadow-[0_32px_64px_-16px_rgba(0,0,0,0.15)] rounded-[2.5rem] border-white/50 border">
-                  <div>
-                    <h3 className="font-black text-slate-900 text-2xl">Victoria Hospital, Fort</h3>
-                    <p className="text-base text-slate-500 font-bold flex items-center gap-2 mt-1">
-                      <Star className="w-4 h-4 text-google-yellow fill-google-yellow" />
-                      4.2 (1.2k reviews) • Expected: 24 mins
-                    </p>
+                <Card className="glass p-8 flex flex-col md:flex-row justify-between items-center gap-6 shadow-[0_32px_64px_-16px_rgba(0,0,0,0.15)] rounded-[2.5rem] border-white/50 border animate-in slide-in-from-bottom-10 duration-500">
+                  <div className="flex items-center gap-6">
+                    <div className={`p-5 ${selectedCenter.color} rounded-[2rem] text-white shadow-xl`}>
+                      <selectedCenter.icon className="w-8 h-8" />
+                    </div>
+                    <div>
+                      <h3 className="font-black text-slate-900 text-2xl tracking-tight">{selectedCenter.name}</h3>
+                      <div className="flex items-center gap-3 mt-1">
+                        <Badge variant="secondary" className="bg-slate-100 text-slate-500 font-black px-3 py-0.5 rounded-lg border-none text-[10px]">{selectedCenter.type}</Badge>
+                        <p className="text-base text-slate-500 font-bold flex items-center gap-1">
+                          <Star className="w-4 h-4 text-google-yellow fill-google-yellow" />
+                          {selectedCenter.rating} • <span className="text-primary">Expected: {selectedCenter.wait}</span>
+                        </p>
+                      </div>
+                    </div>
                   </div>
-                  <Button className="bg-primary hover:bg-primary/90 text-white font-black px-10 h-14 rounded-2xl shadow-xl shadow-primary/30 text-lg">Join Queue</Button>
+                  <div className="flex gap-4 w-full md:w-auto">
+                    <Button variant="outline" className="flex-1 h-16 rounded-2xl border-slate-200 font-black text-slate-600 bg-white hover:bg-slate-50 active:scale-95 transition-all">
+                      <Navigation className="w-5 h-5 mr-2 text-primary" /> Directions
+                    </Button>
+                    <Button className="flex-[2] bg-primary hover:bg-primary/90 text-white font-black px-12 h-16 rounded-2xl shadow-xl shadow-primary/30 text-lg active:scale-95 transition-all">
+                      Join Queue
+                    </Button>
+                  </div>
                 </Card>
               </div>
             </Card>
@@ -118,7 +156,7 @@ export default function CitizenDashboard() {
               <h2 className="text-4xl font-black text-slate-900 tracking-tight">Booking History</h2>
               <p className="text-slate-500 font-bold mt-2">Records of your previous visits and digital receipts.</p>
             </div>
-            <Button variant="link" className="font-black text-primary text-lg">View Detailed Activity</Button>
+            <Button variant="link" className="font-black text-primary text-lg active:scale-95 transition-transform">View Detailed Activity</Button>
           </div>
           
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
@@ -127,7 +165,7 @@ export default function CitizenDashboard() {
               { center: "SBI MG Road", date: "Sep 28, 2024", service: "KYC Verification", status: "Done", color: "bg-accent/10 text-accent" },
               { center: "Victoria Hospital", date: "Sep 05, 2024", service: "OPD Visit", status: "Cancelled", color: "bg-destructive/10 text-destructive" }
             ].map((item, i) => (
-              <Card key={i} className="p-8 google-card border-none shadow-md rounded-[2.5rem] hover:shadow-2xl transition-all duration-300">
+              <Card key={i} className="p-8 google-card border-none shadow-md rounded-[2.5rem] hover:shadow-2xl transition-all duration-300 active:scale-[0.98]">
                 <div className="flex justify-between items-start mb-8">
                   <div>
                     <h4 className="font-black text-slate-800 text-xl">{item.center}</h4>
